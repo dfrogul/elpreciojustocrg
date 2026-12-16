@@ -1,0 +1,8 @@
+acierto.mp3
+apuestas.mp3
+cesta.mp3
+escaparate.mp3
+fallo.mp3
+redoble.mp3
+sintonia.mp3
+tiempo.mp3
