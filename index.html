@@ -213,12 +213,28 @@ body.urgent .ring-num{color:#fecdd3;text-shadow:0 0 4vh rgba(239,35,60,.9);anima
 
 /* intro del programa */
 .intro{position:fixed!important;inset:0;z-index:46!important;display:none;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1d2d63 0%,#060a18 70%)}
-.intro.go{display:grid;animation:inOut 8.2s ease forwards}
-@keyframes inOut{0%{opacity:0}4%{opacity:1}90%{opacity:1}100%{opacity:0}}
+.intro.go{display:grid;animation:inIn .5s ease forwards}
+.intro.go.out{animation:inFade .9s ease forwards}
+@keyframes inIn{from{opacity:0}to{opacity:1}}
+@keyframes inFade{from{opacity:1}to{opacity:0}}
+/* intro larga (~1 min): tras el título, diapositivas que explican el juego */
+.in-box,.in-slide{grid-area:1/1}
+.intro.slides .in-box{animation:inFade .7s ease forwards}
+.in-slide{position:relative;text-align:center;display:grid;gap:2.4vh;justify-items:center;max-width:86vw;opacity:0}
+.in-slide.show{animation:slideIn .7s cubic-bezier(.2,1.3,.3,1) forwards}
+.in-slide.hide{animation:slideOut .5s ease forwards}
+@keyframes slideIn{from{opacity:0;transform:scale(.7) translateY(4vh)}to{opacity:1;transform:none}}
+@keyframes slideOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.15)}}
+.is-e{font-size:13vh;line-height:1;filter:drop-shadow(0 1vh 2vh rgba(0,0,0,.5))}
+.is-t{font-size:5.4vh;font-weight:900;color:#fff}
+.is-big{font-family:var(--disp);font-size:11vh;line-height:1;background:linear-gradient(180deg,#fffbe6,#fbbf24 55%,#d97706);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .8vh 0 #7c2d12)}
+.is-s{font-size:4vh;font-weight:800;color:var(--gold3)}
+.is-teams{display:flex;flex-wrap:wrap;gap:1.6vh 1.4vw;justify-content:center;max-width:84vw}
+.is-teams span{font-size:3.4vh;font-weight:900;padding:1.2vh 1.6vw;border-radius:1.6vh;background:rgba(17,25,52,.85);border:.4vh solid var(--tc,var(--gold));opacity:0;animation:slideIn .6s cubic-bezier(.2,1.3,.3,1) forwards}
 .in-rays{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;opacity:0;
   background:repeating-conic-gradient(from 0deg,rgba(251,191,36,.14) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 55%)}
-.intro.go .in-rays{animation:rays 8.2s linear forwards}
-@keyframes rays{0%{opacity:0;transform:rotate(0)}22%{opacity:1}100%{opacity:1;transform:rotate(60deg)}}
+.intro.go .in-rays{animation:rays 70s linear forwards}
+@keyframes rays{0%{opacity:0;transform:rotate(0)}3%{opacity:1}100%{opacity:1;transform:rotate(480deg)}}
 .in-box{position:relative;text-align:center;display:grid;gap:2vh}
 .in-pre{font-weight:900;letter-spacing:.5em;font-size:3.4vh;color:#fecdd3;opacity:0}
 .intro.go .in-pre{animation:fadeUp .9s ease .5s forwards}
@@ -483,6 +499,8 @@ h2.m-title{font-size:24px;font-weight:900;text-align:center;line-height:1.2}
 
 /* mando */
 .r-now .ph{font-family:var(--disp);font-size:20px;color:var(--gold3)}
+.r-guion{border-color:rgba(251,191,36,.45)}
+#rg-text{white-space:pre-wrap;font-size:20px;line-height:1.45;font-weight:600;margin-top:6px}
 .r-now .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-weight:700}
 .secret{filter:blur(8px);transition:filter .2s;cursor:pointer;font-family:var(--disp);color:#86efac}
 .secret.show{filter:none}
@@ -551,17 +569,18 @@ details.card > div{margin-top:14px}
   <section id="s-lobby" class="scene lobby">
     <div class="lobby-top">
       <div>
-        <div class="logo mega shine">EL PRECIO<br>JUSTO</div>
-        <div class="tagline">🎄 Edición Cena de Navidad 2026 🎁</div>
+        <!-- Hasta la intro, la inscripción NO desvela el juego (S.revealed) -->
+        <div class="logo mega shine" id="lb-title">CENA DE<br>NAVIDAD</div>
+        <div class="tagline" id="lb-tag">🎄 Juego sorpresa 2026 🤫</div>
         <ol class="steps">
           <li><b>1</b>El portavoz de cada mesa escanea el QR</li>
           <li><b>2</b>Elegid vuestra mesa y ponedle nombre al equipo</li>
-          <li><b>3</b>Acertad la cifra… ¡sin pasaros!</li>
+          <li><b>3</b><span id="lb-step3">…y esperad la sorpresa 🤫</span></li>
         </ol>
       </div>
       <div class="qr-card">
         <div class="qr" id="qr-lobby"></div>
-        <div class="qr-cap">ESCANEA Y JUEGA</div>
+        <div class="qr-cap">ESCANEA Y APÚNTATE</div>
         <div class="qr-url" id="qr-url"></div>
       </div>
     </div>
@@ -661,6 +680,7 @@ details.card > div{margin-top:14px}
       <div class="logo in-logo">EL PRECIO<br>JUSTO</div>
       <div class="in-sub">🎄 Edición Cena de Navidad 2026 🎁</div>
     </div>
+    <div class="in-slide" id="in-slide"></div>
   </div>
   <div id="banner"></div>
   <div id="pin-peek" class="hidden"></div>
@@ -717,7 +737,7 @@ details.card > div{margin-top:14px}
 <!-- ============================ MÓVIL JUGADOR ============================ -->
 <div id="player" class="mob hidden">
   <header class="m-head">
-    <div class="logo">EL PRECIO JUSTO</div>
+    <div class="logo">CENA DE NAVIDAD</div>
     <div class="sp"></div>
     <div class="m-tag" id="p-tag"></div>
     <span class="dot" id="p-dot"></span>
@@ -825,6 +845,7 @@ details.card > div{margin-top:14px}
     </section>
 
     <section class="r-actions" id="r-actions"></section>
+    <section class="card r-guion hidden" id="r-guion"><div class="muted small">📝 Tu guion (solo lo ves tú)</div><div id="rg-text"></div></section>
     <div class="r-sec">
       <button class="btn ghost" data-act="ranking">📊 Ranking</button>
       <button class="btn ghost" data-act="lobby">🏠 Inicio</button>
@@ -1300,7 +1321,7 @@ const Fotos = (() => {
   const repo = {};
   function probe(k){
     if (k in repo) return Promise.resolve(repo[k]);
-    const exts = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'PNG'];
+    const exts = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'JPG', 'PNG'];
     return new Promise(res => {
       const tryExt = i => {
         if (i >= exts.length) { repo[k] = null; return res(null); }
@@ -1505,7 +1526,7 @@ const TV = (() => {
   function pub(){
     const claims = {}; for (const t in S.claims) claims[t] = hash(S.claims[t]);
     const showBids = ['closed', 'reveal'].includes(S.phase);
-    return { seq:S.seq, phase:S.phase, round:S.round, total:S.total, q:S.q,
+    return { seq:S.seq, revealed: !!S.revealed || S.phase !== 'lobby' || S.round > 0, phase:S.phase, round:S.round, total:S.total, q:S.q,
       remaining: S.phase === 'open' ? Math.max(0, S.deadline - Date.now()) : 0,
       tables:S.tables, claims, names:S.names, received:Object.keys(S.bids).map(Number),
       bids: showBids ? S.bids : null,
@@ -1751,7 +1772,8 @@ const TV = (() => {
         case 'releaseAll': S.claims = {}; S.names = {}; S.looks = {}; break;
         case 'score':      S.scores[+p.table] = (S.scores[+p.table] || 0) + (+p.delta || 0); break;
         case 'sound':      { const on = Sfx.toggle(); Sonidos.setMuted(!on); reply(true, on ? '🔊 Sonido activado' : '🔇 Sonido silenciado'); return; }
-        case 'intro':      playIntro(); reply(true, '🎬 Intro en pantalla'); return;
+        case 'intro':      S.revealed = true; commit(); playIntro(); reply(true, `🎬 Intro en pantalla (${Math.round(introDuration() / 1000)} s)`); return;
+        case 'introstop':  stopIntro(); Sonidos.stop('sintonia', 1500); Pixel.setLobby(S.phase === 'lobby' && $('#tv-start').classList.contains('hidden')); reply(true, '⏹ Intro parada'); return;
         case 'music': {
           if (!Sonidos.has('sintonia')) return reply(false, 'No hay sintonía (sonidos/sintonia.mp3)');
           if (Sonidos.playing('sintonia')) { Sonidos.stop('sintonia', 1500); reply(true, '⏹ Sintonía parada'); }
@@ -1808,7 +1830,19 @@ const TV = (() => {
   const L = t => labelOf(t, S.names, S.looks), TC = t => tcStyle(t, S.looks);
   function sceneOf(ph){ return { lobby:'s-lobby', question:'s-question', open:'s-open', closed:'s-reveal', reveal:'s-reveal', ranking:'s-ranking', final:'s-final', showcase:'s-showcase', verdict:'s-verdict', awards:'s-awards' }[ph]; }
 
+  // Sorpresa: hasta que se lanza la intro (o la primera pregunta), la inscripción no dice de qué va el juego
+  let shownRev = null;
+  function renderReveal0(){
+    const rev = !!S.revealed || S.phase !== 'lobby' || S.round > 0;
+    if (rev === shownRev) return; shownRev = rev;
+    $('#lb-title').innerHTML = rev ? 'EL PRECIO<br>JUSTO' : 'CENA DE<br>NAVIDAD';
+    $('#lb-tag').textContent = rev ? '🎄 Edición Cena de Navidad 2026 🎁' : '🎄 Juego sorpresa 2026 🤫';
+    $('#lb-step3').textContent = rev ? '¡Quien más se acerque, sin pasarse, a su precio justo!' : '…y esperad la sorpresa 🤫';
+    $('#s-lobby .qr-cap').textContent = rev ? 'ESCANEA Y JUEGA' : 'ESCANEA Y APÚNTATE';
+    $('.start-card .logo').textContent = rev ? 'EL PRECIO JUSTO' : 'CENA DE NAVIDAD';
+  }
   function render(){
+    renderReveal0();
     const ph = S.phase, changed = shown.phase !== ph || shown.round !== S.round || (ph === 'showcase' && shown.sc !== S.showSeq);
     const tv = $('#tv'); tv.className = 'ph-' + ph;
     const rp = $('#tv-round');
@@ -1820,6 +1854,7 @@ const TV = (() => {
 
   function enter(ph, prev, anim){
     animTok++; document.body.classList.remove('urgent'); lastSec = null;
+    if (anim && ph !== 'lobby') stopIntro();                 // si se lanza una pregunta en mitad de la intro, la intro se aparta
     const tok = animTok, swap = () => { $$('.scene').forEach(s => s.classList.remove('on')); $('#' + sceneOf(ph)).classList.add('on'); };
     // Cortinilla: tapa la escena anterior y descubre la pregunta nueva
     if (anim && ph === 'question') { stinger(); setTimeout(() => tok === animTok && swap(), 620); }
@@ -1905,15 +1940,55 @@ const TV = (() => {
     clearTimeout(stingerTimer); stingerTimer = setTimeout(() => el.classList.remove('go'), 5100);
   }
   /* --- intro del programa (la lanza el presentador desde el mando) --- */
-  let introTimer;
+  // Intro larga (~1 min, lo que dura la sintonía): título y luego diapositivas que explican el juego y presentan a los equipos
+  let introRun = 0;
+  const INTRO_TITLE_MS = 8200, SLIDE_MS = 6000;
+  function introSlides(){
+    const ts = Object.keys(S.claims || {}).map(Number).sort((a, b) => a - b);
+    const teams = (ts.length ? ts : Array.from({ length: S.tables }, (_, i) => i + 1));
+    return [
+      { e: '🎄', t: 'Esta noche jugamos por…', big: '¡LA CESTA DE NAVIDAD!', fx: 1 },
+      { e: '📱', t: 'Cada mesa tiene un portavoz', s: 'que apuesta desde su móvil' },
+      { e: '🎯', t: '¡Quien más se acerque, sin pasarse,', big: 'A SU PRECIO JUSTO!' },
+      { e: '🏆', t: 'Puntos en cada ronda', s: '🥇 100 · 🥈 50 · 🥉 25 · ¡+100 si clavas el precio!' },
+      { e: '⚡', t: 'Comodín x2', s: 'Una vez por partida, cada mesa puede doblar sus puntos' },
+      { e: '🔀', t: 'Y rondas sorpresa…', s: '⬆⬇ ¿Más o menos?  ·  🔢 Ordena los precios' },
+      { e: '🎁', t: 'La mejor mesa juega el', big: 'ESCAPARATE FINAL', s: 'Si no se pasa y se acerca… ¡se lleva la cesta!' },
+      { e: '👥', t: 'Los equipos de esta noche', teams },
+      { e: '🔔', t: '¿Preparados?', big: '¡QUE EMPIECE EL JUEGO!', fx: 2 }
+    ];
+  }
+  function introDuration(){ return INTRO_TITLE_MS + 600 + introSlides().length * SLIDE_MS; }
+  function stopIntro(){
+    introRun++; const el = $('#intro');
+    if (!el.classList.contains('go')) return;
+    el.classList.remove('go', 'slides', 'out'); $('#in-slide').className = 'in-slide'; $('#in-slide').innerHTML = '';
+  }
   function playIntro(){
-    const el = $('#intro');
-    el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+    const el = $('#intro'), box = $('#in-slide'), run = ++introRun, alive = () => run === introRun && el.classList.contains('go');
+    el.classList.remove('go', 'slides', 'out'); box.className = 'in-slide'; box.innerHTML = ''; void el.offsetWidth; el.classList.add('go');
     Pixel.setLobby(false);                                   // Cestín y el árbol se apartan durante la intro (si no, pisan el título)
-    setTimeout(() => Pixel.setLobby(S.phase === 'lobby' && $('#tv-start').classList.contains('hidden') && !el.classList.contains('go')), 8300);
     if (!Sonidos.play('sintonia')) { Sfx.drumroll(1.6); setTimeout(() => { Sfx.fanfare(); setTimeout(() => Sfx.jingle(), 900); }, 1700); }
-    setTimeout(() => { burst(); fireworks(3500); }, 1900);
-    clearTimeout(introTimer); introTimer = setTimeout(() => el.classList.remove('go'), 8200);
+    setTimeout(() => { if (alive()) { burst(); fireworks(3500); } }, 1900);
+    const slides = introSlides(), t0 = INTRO_TITLE_MS;
+    setTimeout(() => alive() && el.classList.add('slides'), t0);
+    slides.forEach((sl, i) => setTimeout(() => {
+      if (!alive()) return;
+      box.innerHTML = `<div class="is-e">${sl.e}</div>${sl.t ? `<div class="is-t">${esc(sl.t)}</div>` : ''}${sl.big ? `<div class="is-big">${esc(sl.big)}</div>` : ''}`
+        + (sl.s ? `<div class="is-s">${esc(sl.s)}</div>` : '')
+        + (sl.teams ? `<div class="is-teams">${sl.teams.map((t, k) => `<span style="${TC(t)}animation-delay:${(.3 + k * .25).toFixed(2)}s">${esc(L(t))}</span>`).join('')}</div>` : '');
+      box.className = 'in-slide'; void box.offsetWidth; box.classList.add('show');
+      if (sl.fx === 1) Pixel.burst(.5, .35, 30, .8);
+      if (sl.fx === 2) { burst(); fireworks(4000); }
+      setTimeout(() => alive() && box.classList.add('hide'), SLIDE_MS - 500);
+    }, t0 + 600 + i * SLIDE_MS));
+    const end = t0 + 600 + slides.length * SLIDE_MS;
+    setTimeout(() => alive() && el.classList.add('out'), end - 300);
+    setTimeout(() => {
+      if (run !== introRun) return;
+      el.classList.remove('go', 'slides', 'out'); box.className = 'in-slide'; box.innerHTML = '';
+      Pixel.setLobby(S.phase === 'lobby' && $('#tv-start').classList.contains('hidden'));
+    }, end + 700);
   }
 
   /* --- locución --- */
@@ -2451,7 +2526,7 @@ const TV = (() => {
     });
     setInterval(tick, 100);
     setInterval(broadcast, 3000);
-    setInterval(() => { if (S.phase === 'lobby') Pixel.parade({ y: .955 }); }, 22000);   // Cestín se pasea por el inicio
+    setInterval(() => { if (S.phase === 'lobby' && !$('#intro').classList.contains('go')) Pixel.parade({ y: .955 }); }, 22000);   // Cestín se pasea por el inicio
   }
   return { start };
 })();
@@ -2472,6 +2547,7 @@ const Player = (() => {
   function onState(s){
     const wasPhase = st && st.phase;
     st = s; firstState = true;
+    $('#player .m-head .logo').textContent = s.revealed === false ? 'CENA DE NAVIDAD' : 'EL PRECIO JUSTO';   // sorpresa hasta la intro
     if (s.phase === 'open') { const d = Date.now() + s.remaining; if (Math.abs(d - deadline) > 500) deadline = d; }
     if (autoMesa && !pending) {
       const t = autoMesa; autoMesa = null;
@@ -2593,7 +2669,8 @@ const Player = (() => {
     $('#pw-badge').innerHTML = q ? `<span class="badge red">${roundLabel(st)}</span>${q.mult > 1 ? ` <span class="badge gold">⭐ x${q.mult}</span>` : ''}` : '';
     $('#pw-title').textContent = q ? '¡Atentos a la pantalla!' : (st.round ? '¡Seguimos en un momento!' : '¡Mesa lista! 🎉');
     $('#pw-q').textContent = q ? q.text : '';
-    $('#pw-sub').textContent = q ? 'En nada se abren las apuestas. Id pensando la cifra 🤔' : 'Cuando el presentador abra la ronda, aquí podréis apostar.';
+    $('#pw-sub').textContent = q ? 'En nada se abren las apuestas. Id pensando la cifra 🤔'
+      : st.revealed === false ? 'Mirad la pantalla grande… ¡se viene una sorpresa! 🤫' : 'Cuando el presentador abra la ronda, aquí podréis apostar.';
     $('#pw-rename').classList.toggle('hidden', !!q);
   }
   function renderBid(){
@@ -2889,7 +2966,8 @@ const Remote = (() => {
     switch (st.phase) {
       case 'lobby':
         if (!st.round) {
-          box.appendChild(btn('🎬 INTRO DEL PROGRAMA (con sintonía)', 'teal', () => cmd('intro')));
+          box.appendChild(btn('🎬 INTRO DEL PROGRAMA (≈1 min, con sintonía)', 'teal', () => cmd('intro')));
+          box.appendChild(btn('⏹ Parar la intro', 'ghost', () => cmd('introstop')));
           box.appendChild(btn('🧪 Ronda de práctica (no puntúa)', 'ghost', sendPractice));
         }
         box.appendChild(next()); break;
@@ -2934,6 +3012,10 @@ const Remote = (() => {
     const claimed = Object.keys(st.claims).length;
     $('#rn-recv').textContent = `${st.received.length}/${st.eligible ? st.eligible.length : claimed}`;
     $('#r-tcount').textContent = st.tables;
+    // Guion del presentador: visible mientras la pregunta está en pantalla (o el escaparate)
+    const g = String((st.stage === 'final' ? X.final.guion : (qOf() || {}).guion) || '').trim();   // qOf también cubre práctica (ronda 0) y desempate
+    const showG = !!g && ['question', 'open', 'showcase'].includes(st.phase);
+    $('#r-guion').classList.toggle('hidden', !showG); $('#rg-text').textContent = showG ? g : '';
     renderActions(); renderTables(); markCurrentQ();
   }
   function renderTables(){
@@ -2968,6 +3050,7 @@ const Remote = (() => {
             <option value="hilo" ${q.type === 'hilo' ? 'selected' : ''}>⬆⬇ ¿Más o menos?</option>
             <option value="order" ${q.type === 'order' ? 'selected' : ''}>🔢 Ordena los precios (4 productos)</option></select></label>
           <label class="full">Pregunta<textarea class="field" data-k="text">${esc(q.text)}</textarea></label>
+          <label class="full">📝 Guion para leer (opcional, solo en el mando)<textarea class="field" data-k="guion" rows="4">${esc(q.guion || '')}</textarea></label>
           <label>Emoji<input class="field" data-k="emoji" value="${esc(q.emoji || '')}" maxlength="8"></label>
           <label>Segundos<input class="field" data-k="time" type="number" min="5" max="300" value="${q.time}"></label>
           <label>Puntos<select class="field" data-k="mult">${[1,2,3,5].map(m => `<option value="${m}" ${q.mult == m ? 'selected' : ''}>x${m}</option>`).join('')}</select></label>
@@ -2994,6 +3077,7 @@ const Remote = (() => {
         <div class="qh"><span class="n">🎁</span><span>Escaparate final (la cesta)</span></div>
         <div class="qgrid">
           <label class="full">Pregunta<textarea class="field" data-k="text">${esc(f.text)}</textarea></label>
+          <label class="full">📝 Guion para leer (opcional)<textarea class="field" data-k="guion" rows="4">${esc(f.guion || '')}</textarea></label>
           <label>Segundos<input class="field" data-k="time" type="number" min="5" max="300" value="${f.time}"></label>
           <label>💰 Precio de la cesta (€)<input class="field" data-k="answer" inputmode="decimal" value="${av(f.answer)}" placeholder="Obligatorio"></label>
           ${prev(f.answer, { unit: '€', decimals: 2 })}
@@ -3004,6 +3088,7 @@ const Remote = (() => {
         <div class="qh"><span class="n">⚡</span><span>Ronda rápida de desempate</span></div>
         <div class="qgrid">
           <label class="full">Pregunta<textarea class="field" data-k="text">${esc(t.text)}</textarea></label>
+          <label class="full">📝 Guion para leer (opcional)<textarea class="field" data-k="guion" rows="3">${esc(t.guion || '')}</textarea></label>
           <label>Unidad<input class="field" data-k="unit" value="${esc(t.unit || '')}"></label>
           <label>Tipo<select class="field" data-k="decimals"><option value="0" ${!t.decimals ? 'selected' : ''}>Número entero</option><option value="2" ${t.decimals ? 'selected' : ''}>Con céntimos</option></select></label>
           <label>Segundos<input class="field" data-k="time" type="number" min="5" max="300" value="${t.time}"></label>
@@ -3015,6 +3100,7 @@ const Remote = (() => {
         <div class="qh"><span class="n">🧪</span><span>Ronda de práctica (no puntúa)</span></div>
         <div class="qgrid">
           <label class="full">Pregunta<textarea class="field" data-k="text">${esc(pr.text)}</textarea></label>
+          <label class="full">📝 Guion para leer (opcional)<textarea class="field" data-k="guion" rows="3">${esc(pr.guion || '')}</textarea></label>
           <label>Unidad<input class="field" data-k="unit" value="${esc(pr.unit || '')}"></label>
           <label>Tipo<select class="field" data-k="decimals"><option value="0" ${!pr.decimals ? 'selected' : ''}>Número entero</option><option value="2" ${pr.decimals ? 'selected' : ''}>Con céntimos</option></select></label>
           <label>Segundos<input class="field" data-k="time" type="number" min="5" max="300" value="${pr.time}"></label>
@@ -3114,13 +3200,13 @@ const Remote = (() => {
         const num = v => v === null || v === '' || v === undefined || isNaN(+v) ? null : +v;
         Q = rondas.map(q => {
           const type = ['hilo', 'order'].includes(q.type) ? q.type : 'price';
-          return { type, emoji: q.emoji || '💰', text: String(q.text || ''), unit: String(q.unit || ''), decimals: q.decimals ? 2 : 0, time: clamp(+q.time || 30, 5, 300), mult: +q.mult || 1, answer: num(q.answer),
+          return { type, emoji: q.emoji || '💰', text: String(q.text || ''), guion: String(q.guion || ''), unit: String(q.unit || ''), decimals: q.decimals ? 2 : 0, time: clamp(+q.time || 30, 5, 300), mult: +q.mult || 1, answer: num(q.answer),
             shown: type === 'hilo' ? num(q.shown) : null,
             items: type === 'order' ? [0, 1, 2, 3].map(j => ({ n: String(((q.items || [])[j] || {}).n || ''), p: num(((q.items || [])[j] || {}).p) })) : undefined };
         });
-        if (d.final) X.final = { text: String(d.final.text || DEMO_EXTRA.final.text), time: clamp(+d.final.time || 45, 5, 300), answer: num(d.final.answer) };
-        if (d.practica) { const t = d.practica; X.practice = { emoji: t.emoji || '🍇', text: String(t.text || ''), unit: String(t.unit || ''), decimals: t.decimals ? 2 : 0, time: clamp(+t.time || 25, 5, 300), answer: num(t.answer) }; }
-        if (d.desempate) { const t = d.desempate; X.tie = { emoji: t.emoji || '⚡', text: String(t.text || ''), unit: String(t.unit || ''), decimals: t.decimals ? 2 : 0, time: clamp(+t.time || 20, 5, 300), answer: num(t.answer) }; }
+        if (d.final) X.final = { text: String(d.final.text || DEMO_EXTRA.final.text), guion: String(d.final.guion || ''), time: clamp(+d.final.time || 45, 5, 300), answer: num(d.final.answer) };
+        if (d.practica) { const t = d.practica; X.practice = { emoji: t.emoji || '🍇', text: String(t.text || ''), guion: String(t.guion || ''), unit: String(t.unit || ''), decimals: t.decimals ? 2 : 0, time: clamp(+t.time || 25, 5, 300), answer: num(t.answer) }; }
+        if (d.desempate) { const t = d.desempate; X.tie = { emoji: t.emoji || '⚡', text: String(t.text || ''), guion: String(t.guion || ''), unit: String(t.unit || ''), decimals: t.decimals ? 2 : 0, time: clamp(+t.time || 20, 5, 300), answer: num(t.answer) }; }
         saveQ(); renderQ(); renderExtra(); renderNow(); toast(`${Q.length} rondas cargadas${d.final ? ' + escaparate' : ''}${d.desempate ? ' + desempate' : ''}`, 'ok');
       } catch(e){ toast('JSON no válido', 'err'); }
     };
@@ -3153,7 +3239,7 @@ function showLock(){
 }
 if (!SALA) showLock();
 else {
-  document.title = 'El Precio Justo · Cena de Navidad 2026';
+  document.title = 'Cena de Navidad 2026';   // neutro: el nombre del juego es sorpresa hasta la intro
   if (MODE === 'player') Player.start();
   else if (MODE === 'remote') Remote.start();
   else TV.start();
