@@ -1342,6 +1342,12 @@ const Fotos = (() => {
    de GitHub; en local (python -m http.server) se lee el listado de la carpeta.
    ===================================================================== */
 async function listFolder(folder, re){
+  // 1.º lista.txt dentro de la carpeta (un archivo por línea): no depende de la API de GitHub,
+  //    que solo permite 60 consultas por hora y por red (en el restaurante podría agotarse)
+  try {
+    const r = await fetch(folder + '/lista.txt', { cache: 'no-store' });
+    if (r.ok) { const names = (await r.text()).split(/\r?\n/).map(s => s.trim()).filter(n => n && re.test(n)); if (names.length) return names; }
+  } catch(e){}
   try {
     const gh = location.hostname.match(/^([\w-]+)\.github\.io$/);
     if (gh) {
