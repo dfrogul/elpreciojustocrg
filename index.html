@@ -87,14 +87,14 @@ body.urgent #tv{animation:shake .5s}
 .lobby{display:none;flex-direction:column;gap:3vh}
 .lobby.on{display:flex}
 .lobby-top{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:center;min-height:0}
-.mega{font-size:15vh;background-size:200% 100%}
+.mega{font-size:min(15vh,7.6vw);background-size:200% 100%}   /* en pantallas 16:10 los 15vh partían «EL PRECIO» en dos líneas */
 .mega.shine{background-image:linear-gradient(100deg,#d97706 0%,#fbbf24 30%,#fffbe6 45%,#fbbf24 60%,#d97706 100%);background-size:250% 100%;animation:shine 4s linear infinite}
 .tagline{font-size:3vh;font-weight:800;margin-top:2vh;color:#fecdd3}
 .steps{list-style:none;margin-top:3.5vh;display:grid;gap:1.6vh}
-.steps li{display:flex;align-items:center;gap:1.2vw;font-size:2.6vh;font-weight:700}
+.steps li{display:flex;align-items:center;gap:1.2vw;font-size:min(2.6vh,1.7vw);font-weight:700}
 .steps b{display:grid;place-items:center;width:5vh;height:5vh;border-radius:50%;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1a1203;font-weight:900;font-size:2.6vh;flex:none}
 .qr-card{background:#fff;border-radius:3vh;padding:2.4vh;border:.6vh solid var(--gold);box-shadow:0 0 0 .6vh rgba(251,191,36,.25),0 0 8vh rgba(251,191,36,.35);text-align:center;justify-self:center}
-.qr-card .qr{padding:0;width:42vh;margin:0 auto}
+.qr-card .qr{padding:0;width:min(50vh,32vw);margin:0 auto}   /* QR de inscripción bien grande: se escanea desde las mesas */
 .qr-cap{color:#0b1230;font-weight:900;font-size:2.8vh;letter-spacing:.06em;margin-top:1.6vh}
 .qr-url{color:#475569;font-weight:700;font-size:1.6vh;margin-top:.4vh}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(13vw,1fr));gap:1.4vh 1vw}
@@ -1229,6 +1229,17 @@ const Pixel = (() => {
     cx.scale(opt.sx ?? 1, 1);
     cx.drawImage(s, -w / 2, -h / 2, w, h); cx.restore();
   }
+  // Hueco libre del inicio: entre el texto más largo de los pasos y el QR (se mide 1 vez por segundo)
+  let lay = null, layT = -1e9;
+  function lobbyLayout(now){
+    if (now - layT < 1000) return lay; layT = now;
+    const qr = document.querySelector('#s-lobby .qr-card'), ol = document.querySelector('#s-lobby .steps');
+    if (!qr || !ol || !qr.offsetParent) return lay = null;
+    let right = 0; const rg = document.createRange();
+    ol.querySelectorAll('li').forEach(li => { rg.selectNodeContents(li); right = Math.max(right, rg.getBoundingClientRect().right); });
+    const left = qr.getBoundingClientRect().left;
+    return lay = { cx: (left + right) / 2, gap: left - right, base: ol.getBoundingClientRect().bottom };
+  }
   function loop(now){
     const dt = Math.min(50, now - (last || now)) / 16.7; last = now;
     cx.clearRect(0, 0, W, H);
@@ -1236,13 +1247,18 @@ const Pixel = (() => {
     // nunca encima de la intro ni de la pantalla de arranque (pase lo que pase con setLobby)
     const introOn = document.getElementById('intro')?.classList.contains('go');
     const startOn = document.getElementById('tv-start') && !document.getElementById('tv-start').classList.contains('hidden');
-    if (introOn) walkers = [];
-    if (lobby && !introOn && !startOn) {
-      // en el hueco libre entre las instrucciones y el QR
-      const sc = P * 2.2, blink = Math.floor(now / 500) % 2 === 1, base = H * .69;
-      blit('tree', W * .535, base - 17 * sc / 2, sc, { swap: blink });
-      const hop = Math.abs(Math.sin(now / 260)) * P * 4;
-      blit(Math.floor(now / 260) % 2 ? 'cestin1' : 'cestin2', W * .455, base - 15 * P * 1.8 / 2 - hop, P * 1.8);
+    if (introOn || startOn) walkers = [];
+    const lay = lobby && !introOn && !startOn ? lobbyLayout(now) : null;
+    if (lay) {
+      // en el hueco REAL entre el final de los textos y el QR (se encoge si la pantalla es más estrecha, p. ej. 16:10)
+      const cS = P * 1.8, tS = P * 2.2, cw = sprite('cestin1').width * cS, tw = sprite('tree').width * tS, sep = P * 3;
+      const k = Math.min(1, (lay.gap - P * 4) / (cw + tw + sep));
+      if (k > .4) {
+        const x0 = lay.cx - (cw + tw + sep) * k / 2, blink = Math.floor(now / 500) % 2 === 1;
+        const hop = Math.abs(Math.sin(now / 260)) * P * 4 * k;
+        blit(Math.floor(now / 260) % 2 ? 'cestin1' : 'cestin2', x0 + cw * k / 2, lay.base - sprite('cestin1').height * cS * k / 2 - hop, cS * k);
+        blit('tree', x0 + (cw + sep) * k + tw * k / 2, lay.base - sprite('tree').height * tS * k / 2, tS * k, { swap: blink });
+      }
     }
     // Cestín cruzando la pantalla
     walkers = walkers.filter(w => w.x < W + 200);
