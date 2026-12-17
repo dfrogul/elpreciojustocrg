@@ -401,6 +401,19 @@ body.urgent .ring-num{color:#fecdd3;text-shadow:0 0 4vh rgba(239,35,60,.9);anima
 .pcol.p1 .pname{font-size:4.6vh}
 .pcol.p1 .pname::before{content:'👑 '}
 .fin-win{font-family:var(--disp);font-size:5.6vh;min-height:7vh;color:#fff;text-shadow:0 0 3vh rgba(251,191,36,.8)}
+/* podio final de la noche (tras la cesta): solo el ganador + 6 premios honoríficos */
+#s-final.solo .podium{height:30vh}
+#s-final.solo .pcol.p1{width:40vw}
+#s-final.solo .pcol.p1 .pname{font-size:6vh;max-width:40vw}
+#s-final.solo .pcol.p1 .pblock{height:13vh;font-size:6vh;padding-top:1vh}
+#s-final.solo .p2,#s-final.solo .p3,#s-final.solo .fin-rest{display:none}
+.fin-aw{grid-template-columns:repeat(6,1fr);gap:1.4vw;width:94vw;margin-top:1vh}
+.fin-aw .aw{padding:1.4vh .6vw}
+.fin-aw .aw-e{font-size:4.6vh}
+.fin-aw .aw-t{font-size:1.45vh;letter-spacing:.06em}
+.fin-aw .aw-who{font-size:2.8vh}
+.fin-aw .aw-d{font-size:1.5vh}
+.fin-aw.hidden{display:none}
 .fin-rest{display:flex;flex-wrap:wrap;justify-content:center;gap:.8vh 1.4vw;font-weight:800;color:var(--muted);font-size:2vh;max-width:80vw}
 
 /* escaparate final (telón + desfile de productos) */
@@ -440,6 +453,13 @@ body.urgent .ring-num{color:#fecdd3;text-shadow:0 0 4vh rgba(239,35,60,.9);anima
 /* final: puja y veredicto */
 .o-mosaic{display:grid;grid-template-columns:repeat(5,4.6vw);gap:.8vh .5vw}
 .o-mosaic img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:.8vh;border:.25vh solid var(--gold)}
+/* escaparate: durante la puja, sin QR; producto grande que va rotando */
+#s-open.fin .open-qr{display:none}
+#s-open.fin .o-mosaic{grid-template-columns:repeat(4,6.4vw)}
+.o-spot{display:flex;flex-direction:column;align-items:center;gap:1.2vh}
+.o-spot img{max-height:42vh;max-width:28vw;object-fit:contain;background:#fff;border-radius:2vh;border:.5vh solid var(--gold);box-shadow:0 0 5vh rgba(251,191,36,.4);animation:pop .6s}
+.o-spot div{font-weight:900;font-size:2.6vh;color:var(--gold3);max-width:28vw}
+.o-spot.hidden{display:none}
 .o-rule{font-weight:800;color:var(--gold3);font-size:2.2vh;text-align:center}
 .verdict{flex-direction:column;gap:2vh}
 .v-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;overflow:hidden;padding-top:1vh}
@@ -647,6 +667,7 @@ details.card > div{margin-top:14px}
       </div>
       <div class="open-side">
         <div class="open-qr"><div class="qr" id="qr-open"></div><div class="cap">¿AÚN NO ESTÁS? ESCANEA</div></div>
+        <div class="o-spot hidden" id="o-spot"></div>
       </div>
     </div>
     <div class="o-rule hidden" id="o-rule"></div>
@@ -672,6 +693,7 @@ details.card > div{margin-top:14px}
     <div class="podium" id="podium"></div>
     <div class="fin-win" id="fin-win"></div>
     <div class="fin-rest" id="fin-rest"></div>
+    <div class="aw-grid fin-aw hidden" id="fin-aw"></div>
   </section>
 
   <section id="s-awards" class="scene awards">
@@ -950,6 +972,9 @@ const POINTS       = [100, 85, 75, 65, 55, 50, 45, 40, 35, 30, 25, 20, 18, 16, 1
 const EXACT_BONUS  = 100;           // extra si clavan la cifra exacta
 const DEFAULT_TABLES = 0;           // individual: cada móvil ocupa un hueco libre al entrar
 const MAX_TABLES   = 60;
+const SC_ITEM_MS   = 20000;         // escaparate: segundos que se ve cada producto en el desfile (Denis, 18/12: 20-30 s)
+const SPOT_MS      = 6000;          // escaparate: durante la puja, cada cuánto cambia el producto grande
+let spotTimer = 0;
 const TOP_SHOW     = 10;            // con muchos jugadores, la revelación enseña solo a los 10 más cercanos
 
 // Preguntas de la cena (Denis, 17/12: van en el código para no tener que cargarlas en el mando).
@@ -1991,8 +2016,18 @@ const TV = (() => {
     if (pru) out.push({ e: '🐢', t: 'Prudencia máxima', who: pru.t, d: `Se quedaba de media un ${pctF(pru.shortSum / pru.shortN)} por debajo` });
     if (fast) out.push({ e: '⚡', t: 'El dedo más rápido', who: fast.t, d: `Pujaba de media en ${(fast.tSum / fast.tN).toFixed(1).replace('.', ',')} segundos` });
     if (lim) out.push({ e: '⏱️', t: 'Al límite', who: lim.t, d: `${lim.last} ${lim.last === 1 ? 'puja' : 'pujas'} en los últimos 3 segundos` });
-    if (crazy && crazy.wild > 1.4) out.push({ e: '🤪', t: 'La puja más loca', who: crazy.t, d: `Dijo ${fmtVal(crazy.v, crazy.h.q)} y era ${fmtVal(crazy.h.answer, crazy.h.q)}` });
-    return out;
+    if (crazy && crazy.wild > 1.2) out.push({ e: '🤪', t: 'La puja más loca', who: crazy.t, d: `Dijo ${fmtVal(crazy.v, crazy.h.q)} y era ${fmtVal(crazy.h.answer, crazy.h.q)}` });
+    // de reserva, para que siempre haya 6 (todas las rondas: también ¿Más o menos? y Ordena)
+    const pts = {}, cnt = {};
+    for (const h of (S.history || [])) {
+      for (const k in (h.awards || {})) if (h.awards[k] > 0) pts[k] = (pts[k] || 0) + 1;
+      for (const k in (h.bids || {})) cnt[k] = (cnt[k] || 0) + 1;
+    }
+    const topOf = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0];
+    const reg = topOf(pts), fiel = topOf(cnt);
+    if (reg) out.push({ e: '📈', t: 'Siempre en la pomada', who: +reg[0], d: `Puntuó en ${reg[1]} ${reg[1] === 1 ? 'ronda' : 'rondas'}` });
+    if (fiel) out.push({ e: '🎲', t: 'Fiel hasta el final', who: +fiel[0], d: `Apostó en ${fiel[1]} ${fiel[1] === 1 ? 'ronda' : 'rondas'}` });
+    return out.slice(0, 6);
   }
   async function renderAwards(anim){
     const tok = animTok, list = computeAwards();
@@ -2133,6 +2168,13 @@ const TV = (() => {
     const items = fin ? Cesta.items().slice(0, 10) : [];
     mo.classList.toggle('hidden', !items.length);
     mo.innerHTML = items.map(i => `<img src="${i.url}" alt="">`).join('');
+    $('#s-open').classList.toggle('fin', fin);
+    const spot = $('#o-spot'); spot.classList.toggle('hidden', !items.length);
+    if (!items.length) { clearInterval(spotTimer); spotTimer = 0; }
+    else if (!spotTimer) {   // escaparate: los productos van pasando en grande mientras se puja (sin QR); no se reinicia con cada puja
+      let k = 0; const show = () => { const l = Cesta.items(); if (!l.length) return; const it = l[k++ % l.length]; spot.innerHTML = `<img src="${it.url}" alt=""><div>${esc(it.name)}</div>`; };
+      show(); spotTimer = setInterval(() => { if (S.phase !== 'open' || S.stage !== 'final') { clearInterval(spotTimer); spotTimer = 0; return; } show(); }, SPOT_MS);
+    }
     const ruleTxt = fin ? `🎯 Para llevarse la cesta: no pasarse… y quedarse a menos de un ${pctTxt} del precio`
       : S.q.type === 'hilo' ? `⬆⬇ ¿Vale MÁS o MENOS de ${fmtVal(S.q.shown, S.q)}?`
       : S.q.type === 'order' ? (S.q.items || []).map((n, i) => ORDER_L[i] + ') ' + n).join('   ·   ') : '';
@@ -2419,28 +2461,41 @@ const TV = (() => {
     animTok++; const tok = animTok;
     const rows = standings(S), top = rows.filter(r => r.pos === 1 && r.s > 0);
     const byPos = p => rows.find(r => r.pos === p);
-    const ranked = rows.filter(r => r.s > 0), p1 = ranked[0], p2 = ranked[1], p3 = ranked[2];
-    const col = (r, cls, n) => r ? `<div class="pcol ${cls}" style="${TC(r.t)}"><div class="pname">${esc(L(r.t))}</div><div class="ppts">${fmtNum(r.s)} pts</div><div class="pblock">${n}</div></div>` : `<div class="pcol ${cls}"></div>`;
-    $('#podium').innerHTML = col(p2, 'p2', 2) + col(p1, 'p1', 1) + col(p3, 'p3', 3);
-    $('#fin-rest').innerHTML = ranked.slice(3, 15).map(r => `<span>${r.pos}º ${esc(L(r.t))} · ${fmtNum(r.s)}</span>`).join('') + (ranked.length > 15 ? `<span>… y ${ranked.length - 15} más</span>` : '');
+    const ranked = rows.filter(r => r.s > 0);
     const played = S.stage === 'final' && S.finalDone, tie = !played && top.length > 1;
-    const winText = played ? (S.prize ? `🎁 ¡LA CESTA ES PARA ${L(S.prize)}! 🎁` : 'Nadie se lleva la cesta… 😱')
+    // Al final de la noche (cesta ya jugada): solo el ganador de la cesta (o, si nadie, el 1.º por puntos) + 6 premios honoríficos
+    const champ = played ? (S.prize ? (ranked.find(r => r.t === S.prize) || { t: S.prize, s: S.scores[S.prize] || 0 }) : ranked[0]) : null;
+    const p1 = played ? champ : ranked[0], p2 = played ? null : ranked[1], p3 = played ? null : ranked[2];
+    const col = (r, cls, n) => r ? `<div class="pcol ${cls}" style="${TC(r.t)}"><div class="pname">${esc(L(r.t))}</div><div class="ppts">${fmtNum(r.s)} pts</div><div class="pblock">${n}</div></div>` : `<div class="pcol ${cls}"></div>`;
+    $('#podium').innerHTML = col(p2, 'p2', 2) + col(p1, 'p1', played && S.prize ? '🎁' : 1) + col(p3, 'p3', 3);
+    $('#fin-rest').innerHTML = ranked.slice(3, 15).map(r => `<span>${r.pos}º ${esc(L(r.t))} · ${fmtNum(r.s)}</span>`).join('') + (ranked.length > 15 ? `<span>… y ${ranked.length - 15} más</span>` : '');
+    $('#s-final').classList.toggle('solo', played);
+    const aw = $('#fin-aw'), awList = played ? computeAwards() : [];
+    aw.classList.toggle('hidden', !awList.length);
+    aw.innerHTML = awList.map(a => `<div class="aw"><div class="aw-e">${a.e}</div><div class="aw-t">${esc(a.t)}</div><div class="aw-who">${esc(L(a.who))}</div><div class="aw-d">${esc(a.d)}</div></div>`).join('');
+    const winText = played ? (S.prize ? `🎁 ¡LA CESTA ES PARA ${L(S.prize)}! 🎁` : `Nadie se lleva la cesta… 😱 ¡Campeón/a por puntos: ${champ ? L(champ.t) : '—'}!`)
       : !top.length ? 'Todavía no hay puntos' : tie ? `¡EMPATE ENTRE ${top.map(r => L(r.t)).join(' Y ')}! → RONDA DE DESEMPATE` : `🏆 ¡${L(top[0].t)} PASA AL ESCAPARATE FINAL!`;
     $('#fin-pre').textContent = played ? 'Y la Cesta de Navidad es para…' : 'Y quien juega el escaparate final es…';
     const cols = { p3: $('#podium .p3'), p2: $('#podium .p2'), p1: $('#podium .p1') };
-    if (!anim) { $('#fin-pre').classList.add('show'); Object.values(cols).forEach(c => c.classList.add('show')); $('#fin-win').textContent = winText; return; }
+    if (!anim) { $('#fin-pre').classList.add('show'); Object.values(cols).forEach(c => c.classList.add('show')); $$('#fin-aw .aw').forEach(c => c.classList.add('show')); $('#fin-win').textContent = winText; return; }
     $('#fin-pre').classList.remove('show'); $('#fin-win').textContent = '';
     await sleep(400); $('#fin-pre').classList.add('show');
     fx('redoble', () => Sfx.drumroll(3.4)); Voz.speak(top.length ? 'Ha llegado el momento. La cesta de Navidad es para…' : '');
     await sleep(3500); if (tok !== animTok) return;
-    cols.p3.classList.add('show'); Sfx.pop(); await sleep(1000); if (tok !== animTok) return;
-    cols.p2.classList.add('show'); Sfx.pop(); await sleep(1300); if (tok !== animTok) return;
+    if (!played) {
+      cols.p3.classList.add('show'); Sfx.pop(); await sleep(1000); if (tok !== animTok) return;
+      cols.p2.classList.add('show'); Sfx.pop(); await sleep(1300); if (tok !== animTok) return;
+    }
     cols.p1.classList.add('show'); Sonidos.stop('redoble', 300); if (played && S.prize) fx('cesta', Sfx.fanfare); else Sfx.fanfare(); $('#fin-win').textContent = winText;
     Voz.speak(!top.length ? 'Todavía no hay puntos.'
       : tie ? `¡Hay empate en cabeza entre ${joinY(top.map(r => L(r.t)))}! Vamos a una ronda de desempate.`
       : `¡${L(top[0].t)}! ¡Enhorabuena!`, { queue: true });
     if (played) setTimeout(() => tok === animTok && Sonidos.play('sintonia'), 5000);   // la sintonía cierra la noche
     if (played ? S.prize : (!tie && top.length)) { fireworks(12000); if (!(played && Sonidos.has('cesta'))) setTimeout(() => Sfx.jingle(), 1800); }
+    if (played) {   // y después, uno a uno, los 6 premios honoríficos
+      await sleep(3500);
+      for (const c of $$('#fin-aw .aw')) { if (tok !== animTok) return; c.classList.add('show'); Sfx.pop(); await sleep(1500); }
+    }
   }
 
   /* --- escaparate final: telón + desfile de productos --- */
@@ -2474,7 +2529,7 @@ const TV = (() => {
         (items.length ? `<div class="sc-n">${i + 1} / ${items.length}</div>` : '') + `<div class="sc-name">${esc(it.name)}</div>`;
       slide.replaceChildren(c); Sfx.whoosh(); if (!Sonidos.has('escaparate')) setTimeout(() => tok === animTok && Sfx.ding(), 380);
       setTimeout(() => tok === animTok && Pixel.burst(.5, .5, 28, .7), 450);
-      await sleep(2900); if (tok !== animTok) return;
+      await sleep(SC_ITEM_MS); if (tok !== animTok) return;
       c.classList.add('out'); await sleep(520); if (tok !== animTok) return;
     }
     slide.innerHTML = ''; showcaseEnd();
