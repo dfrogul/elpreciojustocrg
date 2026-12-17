@@ -229,6 +229,11 @@ body.urgent .ring-num{color:#fecdd3;text-shadow:0 0 4vh rgba(239,35,60,.9);anima
 .is-t{font-size:5.4vh;font-weight:900;color:#fff}
 .is-big{font-family:var(--disp);font-size:11vh;line-height:1;background:linear-gradient(180deg,#fffbe6,#fbbf24 55%,#d97706);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .8vh 0 #7c2d12)}
 .is-s{font-size:4vh;font-weight:800;color:var(--gold3)}
+.is-credits{position:relative;width:86vw;height:58vh;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.cr-roll{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8vh 2vw;padding:0 2vw;animation:crRoll linear forwards;transform:translateY(58vh)}
+.cr-roll span{font-size:3.6vh;font-weight:900;padding:1vh 1vw;border-radius:1.4vh;background:rgba(17,25,52,.85);border:.35vh solid var(--tc,var(--gold));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes crRoll{from{transform:translateY(58vh)}to{transform:translateY(-100%)}}
+.in-slide.is-cr .is-e{font-size:7vh}
 .is-teams{display:flex;flex-wrap:wrap;gap:1.6vh 1.4vw;justify-content:center;max-width:84vw}
 .is-teams span{font-size:3.4vh;font-weight:900;padding:1.2vh 1.6vw;border-radius:1.6vh;background:rgba(17,25,52,.85);border:.4vh solid var(--tc,var(--gold));opacity:0;animation:slideIn .6s cubic-bezier(.2,1.3,.3,1) forwards}
 .in-rays{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;opacity:0;
@@ -350,6 +355,35 @@ body.urgent .ring-num{color:#fecdd3;text-shadow:0 0 4vh rgba(239,35,60,.9);anima
 .rbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold2),var(--gold3));transition:width 1.4s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--d,0s) + .3s)}
 .rrow.go .rbar i{width:var(--w)}
 .rpts{font-family:var(--disp);font-size:3.6vh;text-align:right;color:var(--gold3);font-variant-numeric:tabular-nums}
+
+/* individual (17/12): muchos jugadores */
+.rk-list.race.two{max-width:94vw}
+.rk-list.race.two .rrow{right:auto;width:calc(50% - .8vw);grid-template-columns:5.5vh minmax(0,1fr) 22% 8vw;gap:1vw;padding:0 1vw}
+.rk-list.race.two .rname{font-size:2.7vh}
+.rk-list.race.two .rpos{font-size:2.8vh}
+.rk-list.race.two .rpts{font-size:3vh}
+.chips.many{grid-template-columns:repeat(auto-fill,minmax(10vw,1fr));gap:.9vh .7vw}
+.chips.many .chip{padding:.7vh .5vw;border-radius:1.2vh}
+.chips.many .cn{font-size:1.9vh}
+.chips.many .cs{font-size:1.3vh;margin-top:.1vh}
+.chips.lots{grid-template-columns:repeat(auto-fill,minmax(7.3vw,1fr));gap:.6vh .5vw}
+.lobby.crowd .qr-card .qr{width:min(40vh,26vw)}
+.lobby.crowd .mega{font-size:min(12.5vh,6.6vw)}
+.lobby.crowd{gap:2vh}
+.chips.lots .cn{font-size:1.65vh}
+.chips.lots .cs{display:none}
+.rgrid.many{grid-template-columns:repeat(auto-fill,minmax(10vw,1fr));gap:1vh .7vw}
+.rgrid.many .rcard{padding:.8vh .5vw;border-radius:1.2vh}
+.rgrid.many .rc-name{font-size:1.8vh}
+.rgrid.many .rc-sub{display:none}
+.rgrid.many .rc-val{font-size:2.5vh;margin-top:.2vh}
+.rgrid.lots{grid-template-columns:repeat(auto-fill,minmax(8.6vw,1fr));gap:.7vh .5vw}
+.rgrid.lots .rc-name{font-size:1.6vh}
+.rgrid.lots .rc-val{font-size:2.1vh}
+.rgrid.top{grid-template-columns:repeat(auto-fill,minmax(14vw,1fr))}
+.rcard.rsum{border-style:dashed;background:rgba(17,25,52,.5);display:flex;flex-direction:column;justify-content:center;gap:.4vh}
+.rcard.rsum .rc-name{font-family:var(--disp);color:var(--gold3);font-size:2.6vh}
+.rcard.rsum .rc-sub{font-size:1.6vh;display:block}
 
 /* final */
 .final{flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
@@ -543,7 +577,7 @@ details.card > div{margin-top:14px}
   <section class="card center" style="margin-top:10vh;display:grid;gap:14px">
     <div class="big-emoji">🎄</div>
     <h2 class="m-title">Cena de Navidad 2026</h2>
-    <p class="m-sub" id="lock-msg">Escanea el QR de la pantalla o de la tarjeta de tu mesa.</p>
+    <p class="m-sub" id="lock-msg">Escanea el QR de la pantalla.</p>
     <div id="lock-form" class="hidden" style="display:grid;gap:10px">
       <input class="field center" id="lock-code" placeholder="Código de sala" autocomplete="off" autocapitalize="off">
       <button class="btn gold" id="lock-ok">Entrar</button>
@@ -573,9 +607,9 @@ details.card > div{margin-top:14px}
         <div class="logo mega shine" id="lb-title">CENA DE<br>NAVIDAD</div>
         <div class="tagline" id="lb-tag">🎄 Juego sorpresa 2026 🤫</div>
         <ol class="steps">
-          <li><b>1</b>El portavoz de cada mesa escanea el QR</li>
-          <li><b>2</b>Elegid vuestra mesa y ponedle nombre al equipo</li>
-          <li><b>3</b><span id="lb-step3">…y esperad la sorpresa 🤫</span></li>
+          <li><b>1</b>Escanea el QR con tu móvil</li>
+          <li><b>2</b>Escribe tu nombre y ¡dentro!</li>
+          <li><b>3</b><span id="lb-step3">…y espera la sorpresa 🤫</span></li>
         </ol>
       </div>
       <div class="qr-card">
@@ -593,8 +627,8 @@ details.card > div{margin-top:14px}
     <img class="q-photo" id="q-photo" alt="">
     <h1 class="q-text" id="q-text"></h1>
     <div class="q-unit" id="q-unit"></div>
-    <div class="q-foot" id="q-foot">📱 Portavoces, móvil en mano… ¡las apuestas están a punto de abrirse!</div>
-    <div class="qr-mini"><div class="qr" id="qr-mini"></div>¿Aún no estáis?</div>
+    <div class="q-foot" id="q-foot">📱 Móvil en mano… ¡las apuestas están a punto de abrirse!</div>
+    <div class="qr-mini"><div class="qr" id="qr-mini"></div>¿Aún no estás?</div>
   </section>
 
   <section id="s-open" class="scene open">
@@ -604,7 +638,7 @@ details.card > div{margin-top:14px}
         <img class="o-photo hidden" id="o-photo" alt="">
         <div class="o-mosaic hidden" id="o-mosaic"></div>
         <div class="big-count"><span id="o-count">0</span><small>/<span id="o-total">0</span></small></div>
-        <div class="lbl">mesas han apostado</div>
+        <div class="lbl">han apostado</div>
       </div>
       <div class="ring-wrap">
         <svg viewBox="0 0 200 200"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><circle class="ring-bg" cx="100" cy="100" r="90"/><circle id="ring" class="ring" cx="100" cy="100" r="90"/></svg>
@@ -612,7 +646,7 @@ details.card > div{margin-top:14px}
         <div class="ring-lbl">segundos</div>
       </div>
       <div class="open-side">
-        <div class="open-qr"><div class="qr" id="qr-open"></div><div class="cap">¿AÚN NO ESTÁIS? ESCANEA</div></div>
+        <div class="open-qr"><div class="qr" id="qr-open"></div><div class="cap">¿AÚN NO ESTÁS? ESCANEA</div></div>
       </div>
     </div>
     <div class="o-rule hidden" id="o-rule"></div>
@@ -650,7 +684,7 @@ details.card > div{margin-top:14px}
     <div class="sc-slide" id="sc-slide"></div>
     <div class="sc-grid hidden" id="sc-grid"></div>
     <div class="sc-cta hidden" id="sc-cta">
-      <div class="sc-pre">TODO ESTO PUEDE SER VUESTRO</div>
+      <div class="sc-pre">TODO ESTO PUEDE SER TUYO</div>
       <div class="logo sc-big">¿CUÁNTO VALE LA CESTA?</div>
       <div class="sc-who" id="sc-who"></div>
       <div class="sc-rule" id="sc-rule"></div>
@@ -750,22 +784,24 @@ details.card > div{margin-top:14px}
   </section>
 
   <section id="p-join" class="hidden" style="display:grid;gap:14px">
-    <h2 class="m-title">¿En qué mesa estáis?</h2>
-    <p class="m-sub">Solo un móvil por mesa: el del portavoz 🎤</p>
-    <div class="tables" id="p-tables"></div>
+    <div class="big-emoji">🙋</div>
+    <h2 class="m-title">¿Cómo te llamas?</h2>
+    <p class="m-sub">Saldrá en la pantalla gigante. Si hay otro con tu nombre, añade la inicial del apellido.</p>
+    <input class="field" id="p-join-in" maxlength="22" placeholder="Ej: Ana G." autocomplete="off" enterkeyhint="go">
+    <button class="btn gold" id="p-join-ok">¡A JUGAR!</button>
   </section>
 
   <section id="p-name" class="card hidden" style="display:grid;gap:12px">
     <div class="big-emoji">🏷️</div>
-    <h2 class="m-title">¿Cómo se llama vuestro equipo?</h2>
-    <p class="m-sub">Saldrá en la pantalla gigante. Opcional.</p>
-    <input class="field" id="p-name-in" maxlength="22" placeholder="Ej: Los Turrones Blandos" autocomplete="off">
-    <button class="btn gold" id="p-name-ok">Guardar nombre</button>
-    <p class="m-sub" style="margin-top:4px">Vuestro emoji</p>
+    <h2 class="m-title">Tu nombre en la pantalla</h2>
+    <p class="m-sub">Puedes cambiarlo y elegir un emoji y un color.</p>
+    <input class="field" id="p-name-in" maxlength="22" placeholder="Ej: Ana G." autocomplete="off">
+    <button class="btn gold" id="p-name-ok">Guardar</button>
+    <p class="m-sub" style="margin-top:4px">Tu emoji</p>
     <div class="pick" id="p-emojis"></div>
-    <p class="m-sub">Vuestro color</p>
+    <p class="m-sub">Tu color</p>
     <div class="pick colors" id="p-colors"></div>
-    <button class="btn ghost" id="p-name-skip">Seguir como «Mesa»</button>
+    <button class="btn ghost" id="p-name-skip">Volver sin cambiar</button>
   </section>
 
   <section id="p-wait" class="card hidden" style="display:grid;gap:12px">
@@ -774,7 +810,7 @@ details.card > div{margin-top:14px}
     <h2 class="m-title" id="pw-title"></h2>
     <p class="p-q" id="pw-q"></p>
     <p class="m-sub" id="pw-sub"></p>
-    <button class="btn ghost hidden" id="pw-rename">✏️ Cambiar nombre del equipo</button>
+    <button class="btn ghost hidden" id="pw-rename">✏️ Cambiar mi nombre, emoji o color</button>
   </section>
 
   <section id="p-bid" class="hidden" style="display:grid;gap:14px">
@@ -797,7 +833,7 @@ details.card > div{margin-top:14px}
     <div class="r-emoji">⏱️</div>
     <div class="r-title">¡TIEMPO!</div>
     <p class="m-sub" id="pc-msg"></p>
-    <p class="m-sub">Mirad la pantalla… 🥁</p>
+    <p class="m-sub">Mira la pantalla… 🥁</p>
   </section>
 
   <section id="p-result" class="card hidden result">
@@ -815,7 +851,7 @@ details.card > div{margin-top:14px}
     <p class="m-sub" id="pk-sub"></p>
   </section>
 
-  <button class="linkbtn hidden" id="p-leave">Cambiar de mesa</button>
+  <button class="linkbtn hidden" id="p-leave">Salir de la partida</button>
 </div>
 
 <!-- ============================ MANDO ============================ -->
@@ -853,17 +889,17 @@ details.card > div{margin-top:14px}
       <button class="btn ghost" data-act="music">🎵 Sintonía</button>
     </div>
 
-    <details class="card" id="r-tables-box" open>
-      <summary>🪑 Mesas y puntos</summary>
+    <details class="card" id="r-tables-box">
+      <summary>👥 Jugadores y puntos (<span id="r-tcount">0</span>)</summary>
       <div style="display:grid;gap:14px">
-        <div class="stepper"><button id="r-tminus">−</button><b id="r-tcount">8</b><button id="r-tplus">+</button></div>
-        <p class="m-sub small">Número de mesas que se ven en la pantalla y en los móviles.</p>
+        <div class="stepper hidden"><button id="r-tminus">−</button><button id="r-tplus">+</button></div>
+        <p class="m-sub small">Cada móvil que entra con su nombre es un jugador. Ordenados por puntos.</p>
         <div class="tlist" id="r-tlist"></div>
         <div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <button class="btn ghost" id="r-bots">🤖 Añadir 6 mesas de ensayo</button>
-          <button class="btn ghost" id="r-botsoff">Quitar mesas de ensayo</button>
+          <button class="btn ghost" id="r-bots">🤖 Añadir jugadores de ensayo</button>
+          <button class="btn ghost" id="r-botsoff">Quitar jugadores de ensayo</button>
         </div>
-        <p class="m-sub small">Modo ensayo: mesas automáticas que pujan solas para probar el juego sin gente. <b>Quítalas antes de la cena.</b></p>
+        <p class="m-sub small">Modo ensayo: jugadores automáticos que pujan solos para probar el juego sin gente. <b>Quítalos antes de la cena.</b></p>
       </div>
     </details>
 
@@ -891,8 +927,8 @@ details.card > div{margin-top:14px}
     <details class="card">
       <summary>⚠️ Zona peligrosa</summary>
       <div style="display:grid;gap:10px">
-        <button class="btn ghost" id="r-reset">🔄 Reiniciar partida (borra puntos, mantiene mesas)</button>
-        <button class="btn ghost" id="r-releaseall">🚪 Liberar todas las mesas</button>
+        <button class="btn ghost" id="r-reset">🔄 Reiniciar partida (borra puntos, mantiene jugadores)</button>
+        <button class="btn ghost" id="r-releaseall">🚪 Sacar a todos los jugadores</button>
         <button class="btn ghost" id="r-changepin">🔐 Cambiar PIN</button>
         <button class="btn ghost" id="r-changesala">🚪 Cambiar código de sala</button>
       </div>
@@ -910,10 +946,11 @@ const SUPABASE_URL = 'https://zsiybimuicenbejqblrp.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Vj0QnLFI8AoU92buxt4NIg_qehwOSUS';
 const CHANNEL_BASE = 'room-precio-justo';   // el canal real es este + el código de sala
 
-const POINTS       = [100, 50, 25]; // 1º, 2º y 3º más cercanos SIN pasarse
+const POINTS       = [100, 80, 65, 50, 40, 30, 20, 15, 10, 5]; // los 10 más cercanos SIN pasarse (individual, 17/12)
 const EXACT_BONUS  = 100;           // extra si clavan la cifra exacta
-const DEFAULT_TABLES = 8;
-const MAX_TABLES   = 20;
+const DEFAULT_TABLES = 0;           // individual: cada móvil ocupa un hueco libre al entrar
+const MAX_TABLES   = 60;
+const TOP_SHOW     = 10;            // con muchos jugadores, la revelación enseña solo a los 10 más cercanos
 
 // Rondas de EJEMPLO (inventadas). Las de verdad se editan en el mando y
 // se guardan solo en el móvil del presentador.
@@ -932,7 +969,7 @@ const DEMO_EXTRA = {
   tie:   { emoji:'⚡', text:'¿Cuántos escalones tiene la escalera de la oficina?', unit:'escalones', decimals:0, time:20, answer:48 },
   practice: { emoji:'🍇', text:'Para calentar: ¿cuántas uvas nos comemos en Nochevieja?', unit:'uvas', decimals:0, time:25, answer:12 }
 };
-const BOT_NAMES = ['Los Polvorones 🤖', 'Turrón Duro 🤖', 'Los Mantecados 🤖', 'Renos Locos 🤖', 'Uvas a Deshora 🤖', 'Villancicos FC 🤖', 'Los Langostinos 🤖', 'Cuñados Unidos 🤖', 'Roscón Team 🤖', 'Las Zambombas 🤖', 'Belén Viviente 🤖', 'Cava y Pa’lante 🤖'];
+const BOT_NAMES = ['Ana', 'Luis', 'Marta', 'Pablo', 'Lucía', 'Jorge', 'Sara', 'Iván', 'Elena', 'Diego', 'Noa', 'Hugo', 'Carmen', 'Raúl', 'Paula', 'Óscar', 'Irene', 'Adrián', 'Laura', 'Manu', 'Rocío', 'Brais', 'Uxía', 'Xoán', 'Antía', 'Iago', 'Sabela', 'Roi', 'Alba', 'Martiño', 'Eva', 'Dani', 'Nerea', 'Álex', 'Clara', 'Fran', 'Inés', 'Marcos', 'Celia', 'Tono', 'Lola', 'Quique', 'Pili', 'Rafa', 'Bea', 'Toni', 'Rosa', 'Chema', 'Maite', 'Nacho', 'Sonia', 'Xurxo', 'Lara', 'Félix', 'Olga', 'Moncho', 'Tere', 'Berto', 'Vero', 'Gus'].map(n => n + ' 🤖');
 const FINAL_MARGIN = 0.30;  // escaparate: se la lleva si NO se pasa y se queda a menos de un 30 % por debajo
 
 // Etiqueta de ronda (normal, desempate o escaparate)
@@ -996,7 +1033,7 @@ const cleanName = s => String(s || '').replace(/[<>]/g, '').replace(/\s+/g, ' ')
 // Personalización de cada mesa: emoji y color elegidos por el portavoz
 const MESA_EMOJIS = ['🎅','🦌','⛄','🎄','🌟','🔔','🍷','🍾','🥂','🍪','🧀','🦐','🐙','🔥','⚡','👑','🚀','🎸','🦊','🐧','🍇','🎁','🤠','🦄'];
 const MESA_COLORS = ['#ef4444','#f97316','#eab308','#22c55e','#14b8a6','#3b82f6','#a855f7','#ec4899'];
-const labelOf = (t, names, looks) => { const n = (names && names[t]) || ('Mesa ' + t), e = looks && looks[t] && looks[t].e; return e ? e + ' ' + n : n; };
+const labelOf = (t, names, looks) => { const n = (names && names[t]) || ('Jugador ' + t), e = looks && looks[t] && looks[t].e; return e ? e + ' ' + n : n; };
 const colorOf = (t, looks) => (looks && looks[t] && looks[t].c) || '';
 const tcStyle = (t, looks) => { const c = colorOf(t, looks); return c ? '--tc:' + c + ';' : ''; };
 function deviceId(){
@@ -1393,10 +1430,10 @@ const SONIDOS = {
   apuestas: 'Al abrir las apuestas',
   tiempo: '¡Tiempo!',
   redoble: 'Antes de revelar',
-  acierto: 'Gana una mesa',
+  acierto: 'Alguien gana la ronda',
   fallo: 'Todos se pasan · rebote',
   escaparate: 'Música del desfile de la cesta',
-  cesta: 'Una mesa se lleva la cesta'
+  cesta: 'Alguien se lleva la cesta'
 };
 const Sonidos = (() => {
   let db = null, els = {}, from = {}, muted = false;
@@ -1499,7 +1536,7 @@ const Cesta = (() => {
    PANTALLA TV  — fuente de verdad del juego
    ===================================================================== */
 const TV = (() => {
-  const KEY = 'pj_tv_state_v2';
+  const KEY = 'pj_tv_state_v2_' + SALA;   // estado separado por sala: una sala nueva empieza limpia
   let PIN, S, shown = { phase: null, round: null, sc: 0 }, animTok = 0, lastSec = null;
 
   const fresh = () => ({ phase:'lobby', round:0, total:0, q:null, deadline:0, tables:DEFAULT_TABLES,
@@ -1609,13 +1646,21 @@ const TV = (() => {
   const handlers = {
     hello(){ broadcast(); },
     claim(p){
-      const t = +p.table, d = String(p.device || '');
+      let t = +p.table; const d = String(p.device || '');
+      // Individual: table 0 = «dame una plaza» (la mía si ya tenía; si no, la primera libre)
+      if (!t && d) {
+        S.owners = S.owners || {};   // quién tuvo cada plaza: si un móvil vuelve, recupera la suya (y sus puntos)
+        t = +(Object.keys(S.claims).find(k => S.claims[k] === d) || Object.keys(S.owners).find(k => S.owners[k] === d && !S.claims[k]) || 0);
+        for (let k = 1; !t && k <= MAX_TABLES; k++) if (!S.claims[k] && !S.owners[k] && !S.scores[k]) t = k;
+        if (!t) return Bus.send('claim-res', { device: d, table: 0, ok: false, reason: 'No quedan plazas' });
+        if (t > S.tables) S.tables = t;
+      }
       const res = (ok, reason) => Bus.send('claim-res', { device: d, table: t, ok, reason });
-      if (!d || !(t >= 1 && t <= S.tables)) return res(false, 'Mesa no válida');
-      if (S.claims[t] && S.claims[t] !== d) return res(false, 'Esa mesa ya tiene portavoz');
+      if (!d || !(t >= 1 && t <= S.tables)) return res(false, 'Plaza no válida');
+      if (S.claims[t] && S.claims[t] !== d) return res(false, 'Esa plaza ya está ocupada');
       for (const k in S.claims) if (S.claims[k] === d && +k !== t) { delete S.claims[k]; delete S.names[k]; }
       const isNew = !S.claims[t];
-      S.claims[t] = d; const n = cleanName(p.name); if (n) S.names[t] = n;
+      S.claims[t] = d; (S.owners = S.owners || {})[t] = d; const n = cleanName(p.name); if (n) S.names[t] = n;
       commit(); res(true);
       if (isNew) { Sfx.ding(); flashChip(t); }
     },
@@ -1642,9 +1687,9 @@ const TV = (() => {
     bid(p){
       const t = +p.table, d = String(p.device || '');
       const fail = r => Bus.send('bid-ack', { device: d, round: p.round, ok: false, reason: r });
-      if (S.claims[t] !== d) return fail('Este móvil ya no es el portavoz de la mesa');
+      if (S.claims[t] !== d) return fail('Este móvil ya no está en la partida: vuelve a entrar');
       if (S.phase !== 'open' || +p.round !== S.round) return fail('Las apuestas están cerradas');
-      if (S.eligible && !S.eligible.includes(t)) return fail(S.stage === 'final' ? 'El escaparate lo juega otra mesa' : 'Este desempate lo juegan otras mesas');
+      if (S.eligible && !S.eligible.includes(t)) return fail(S.stage === 'final' ? 'El escaparate lo juega otro jugador' : 'Este desempate lo juegan otros jugadores');
       if (Date.now() > S.deadline + 1000) return fail('¡Se acabó el tiempo!');
       let v = Number(p.value);
       if (!isFinite(v) || v < 0 || v > 1e12) return fail('Cifra no válida');
@@ -1690,7 +1735,7 @@ const TV = (() => {
             else if (topTied().length > 1) return reply(false, 'Hay empate en cabeza: primero la ronda rápida');
             let order = standings(S).map(r => r.t);
             if (S.tieOrder) order = [...S.tieOrder, ...order.filter(t => !S.tieOrder.includes(t))];
-            if (!order.length) return reply(false, 'No hay mesas jugando');
+            if (!order.length) return reply(false, 'No hay jugadores');
             Object.assign(S, { stage: 'final', finalOrder: order, finalIdx: 0, finalTries: [], prize: null, finalDone: false, finalAns: null, eligible: [order[0]] });
             newBidding();
           }
@@ -1701,7 +1746,7 @@ const TV = (() => {
           if (S.stage !== 'final') return reply(false, 'Primero muestra el escaparate');
           if (S.finalDone) return reply(false, 'La final ya ha terminado');
           if (['open', 'closed'].includes(S.phase)) return reply(false, 'La puja ya está en marcha');
-          const t = finalist(); if (!t) return reply(false, 'No quedan mesas');
+          const t = finalist(); if (!t) return reply(false, 'No quedan jugadores');
           S.round = Math.max(S.round, S.total) + 1;
           S.q = cleanQ(p.q, { unit: '€', decimals: 2, mult: 1, emoji: '🎁' });
           S.eligible = [t]; newBidding();
@@ -1730,21 +1775,22 @@ const TV = (() => {
           break;
         }
         case 'bots': {
-          const n = clamp(+p.n || 6, 1, 12); let added = 0;
+          const n = clamp(+p.n || 6, 1, MAX_TABLES); let added = 0;
           S.bots = S.bots || [];
           for (let t = 1; added < n && t <= MAX_TABLES; t++) {
-            if (S.claims[t]) continue;
+            if (S.claims[t] || (S.owners || {})[t] || S.scores[t]) continue;
             if (t > S.tables) S.tables = t;
+            (S.owners = S.owners || {})[t] = 'bot:' + t;
             S.claims[t] = 'bot:' + t; S.names[t] = BOT_NAMES[(S.bots.length) % BOT_NAMES.length];
             S.looks = S.looks || {}; S.looks[t] = { c: MESA_COLORS[S.bots.length % MESA_COLORS.length] };
             S.bots.push(t); added++;
           }
-          commit(); reply(true, added ? `🤖 ${added} mesas de ensayo añadidas` : 'No quedan mesas libres'); return;
+          commit(); reply(true, added ? `🤖 ${added} jugadores de ensayo añadidos` : 'No quedan plazas libres'); return;
         }
         case 'botsoff': {
-          (S.bots || []).forEach(t => { delete S.claims[t]; delete S.names[t]; if (S.looks) delete S.looks[t]; delete S.scores[t]; delete S.wins[t]; delete S.bids[t]; });
+          (S.bots || []).forEach(t => { delete S.claims[t]; if (S.owners) delete S.owners[t]; delete S.names[t]; if (S.looks) delete S.looks[t]; delete S.scores[t]; delete S.wins[t]; delete S.bids[t]; });
           S.bots = []; delete S.botHint;
-          commit(); reply(true, '🤖 Mesas de ensayo quitadas'); return;
+          commit(); reply(true, '🤖 Jugadores de ensayo quitados'); return;
         }
         case 'open':
           if (!S.q || S.result) return reply(false, 'No hay ninguna ronda pendiente');
@@ -1809,7 +1855,7 @@ const TV = (() => {
         case 'voice':      { const on = Voz.toggle(); syncVozUI(); reply(true, on ? '🗣️ Voz activada' : '🤐 Voz desactivada'); if (on) Voz.speak('Voz activada'); return; }
         case 'ping':       reply(true, '✅ Mando conectado a la TV'); broadcast(); return;
         case 'reset': {
-          const keep = { tables: S.tables, claims: S.claims, names: S.names, seq: S.seq, bots: S.bots || [], looks: S.looks || {} };
+          const keep = { tables: S.tables, claims: S.claims, names: S.names, seq: S.seq, bots: S.bots || [], looks: S.looks || {}, owners: S.owners || {} };
           S = Object.assign(fresh(), keep); break;
         }
         default: return reply(false, 'Acción desconocida');
@@ -1863,7 +1909,7 @@ const TV = (() => {
     if (rev === shownRev) return; shownRev = rev;
     $('#lb-title').innerHTML = rev ? 'EL PRECIO<br>JUSTO' : 'CENA DE<br>NAVIDAD';
     $('#lb-tag').textContent = rev ? '🎄 Edición Cena de Navidad 2026 🎁' : '🎄 Juego sorpresa 2026 🤫';
-    $('#lb-step3').textContent = rev ? '¡Quien más se acerque, sin pasarse, a su precio justo!' : '…y esperad la sorpresa 🤫';
+    $('#lb-step3').textContent = rev ? '¡Quien más se acerque, sin pasarse, a su precio justo!' : '…y espera la sorpresa 🤫';
     $('#s-lobby .qr-cap').textContent = rev ? 'ESCANEA Y JUEGA' : 'ESCANEA Y APÚNTATE';
     $('.start-card .logo').textContent = rev ? 'EL PRECIO JUSTO' : 'CENA DE NAVIDAD';
   }
@@ -1932,9 +1978,9 @@ const TV = (() => {
     const lim = pick(p => p.last > 0, (a, b) => b.last - a.last);
     const out = [];
     if (best) out.push({ e: '🎯', t: 'La puja más certera', who: best.t, d: best.err < 1e-9 ? `¡Clavó el precio en la ronda ${best.h.round}!` : `Ronda ${best.h.round}: a solo un ${pctF(best.err)} del precio` });
-    if (opt) out.push({ e: '🚀', t: 'La mesa más optimista', who: opt.t, d: `Se pasó ${opt.over} ${opt.over === 1 ? 'vez' : 'veces'} del precio` });
-    if (pru) out.push({ e: '🐢', t: 'La mesa más prudente', who: pru.t, d: `Se quedaba de media un ${pctF(pru.shortSum / pru.shortN)} por debajo` });
-    if (fast) out.push({ e: '⚡', t: 'La mesa más rápida', who: fast.t, d: `Pujaba de media en ${(fast.tSum / fast.tN).toFixed(1).replace('.', ',')} segundos` });
+    if (opt) out.push({ e: '🚀', t: 'Optimismo desatado', who: opt.t, d: `Se pasó ${opt.over} ${opt.over === 1 ? 'vez' : 'veces'} del precio` });
+    if (pru) out.push({ e: '🐢', t: 'Prudencia máxima', who: pru.t, d: `Se quedaba de media un ${pctF(pru.shortSum / pru.shortN)} por debajo` });
+    if (fast) out.push({ e: '⚡', t: 'El dedo más rápido', who: fast.t, d: `Pujaba de media en ${(fast.tSum / fast.tN).toFixed(1).replace('.', ',')} segundos` });
     if (lim) out.push({ e: '⏱️', t: 'Al límite', who: lim.t, d: `${lim.last} ${lim.last === 1 ? 'puja' : 'pujas'} en los últimos 3 segundos` });
     if (crazy && crazy.wild > 1.4) out.push({ e: '🤪', t: 'La puja más loca', who: crazy.t, d: `Dijo ${fmtVal(crazy.v, crazy.h.q)} y era ${fmtVal(crazy.h.answer, crazy.h.q)}` });
     return out;
@@ -1968,23 +2014,25 @@ const TV = (() => {
   /* --- intro del programa (la lanza el presentador desde el mando) --- */
   // Intro larga (~1 min, lo que dura la sintonía): título y luego diapositivas que explican el juego y presentan a los equipos
   let introRun = 0;
-  const INTRO_TITLE_MS = 8200, SLIDE_MS = 6000;
+  const INTRO_TITLE_MS = 8200, SLIDE_MS = 5250, CREDITS_MS = 12000;
   function introSlides(){
-    const ts = Object.keys(S.claims || {}).map(Number).sort((a, b) => a - b);
-    const teams = (ts.length ? ts : Array.from({ length: S.tables }, (_, i) => i + 1));
-    return [
+    const teams = Object.keys(S.claims || {}).map(Number).sort((a, b) => a - b);
+    const sl = [
       { e: '🎄', t: 'Esta noche jugamos por…', big: '¡LA CESTA DE NAVIDAD!', fx: 1 },
-      { e: '📱', t: 'Cada mesa tiene un portavoz', s: 'que apuesta desde su móvil' },
+      { e: '📱', t: 'Cada uno juega con su móvil', s: 'Escanea el QR, pon tu nombre… ¡y a apostar!' },
       { e: '🎯', t: '¡Quien más se acerque, sin pasarse,', big: 'A SU PRECIO JUSTO!' },
-      { e: '🏆', t: 'Puntos en cada ronda', s: '🥇 100 · 🥈 50 · 🥉 25 · ¡+100 si clavas el precio!' },
-      { e: '⚡', t: 'Comodín x2', s: 'Una vez por partida, cada mesa puede doblar sus puntos' },
+      { e: '🏆', t: 'Puntos en cada ronda', s: '¡Puntúan los 10 más cercanos!  🥇 100 · 🥈 80 · 🥉 65…  y +100 si clavas el precio' },
+      { e: '⚡', t: 'Comodín x2', s: 'Una vez por partida, cada jugador puede doblar sus puntos' },
       { e: '🔀', t: 'Y rondas sorpresa…', s: '⬆⬇ ¿Más o menos?  ·  🔢 Ordena los precios' },
-      { e: '🎁', t: 'La mejor mesa juega el', big: 'ESCAPARATE FINAL', s: 'Si no se pasa y se acerca… ¡se lleva la cesta!' },
-      { e: '👥', t: 'Los equipos de esta noche', teams },
+      { e: '🎁', t: 'Quien más puntos sume juega el', big: 'ESCAPARATE FINAL', s: 'Si no se pasa y se acerca… ¡se lleva la cesta!' },
+      { e: '👥', t: 'Los jugadores de esta noche', teams, ms: teams.length > 12 ? CREDITS_MS : SLIDE_MS },
       { e: '🔔', t: '¿Preparados?', big: '¡QUE EMPIECE EL JUEGO!', fx: 2 }
     ];
+    if (!teams.length) sl.splice(7, 1);
+    return sl;
   }
-  function introDuration(){ return INTRO_TITLE_MS + 600 + introSlides().length * SLIDE_MS; }
+  const slideMs = sl => sl.ms || SLIDE_MS;
+  function introDuration(){ return INTRO_TITLE_MS + 600 + introSlides().reduce((a, sl) => a + slideMs(sl), 0); }
   function stopIntro(){
     introRun++; const el = $('#intro');
     if (!el.classList.contains('go')) return;
@@ -1998,17 +2046,20 @@ const TV = (() => {
     setTimeout(() => { if (alive()) { burst(); fireworks(3500); } }, 1900);
     const slides = introSlides(), t0 = INTRO_TITLE_MS;
     setTimeout(() => alive() && el.classList.add('slides'), t0);
-    slides.forEach((sl, i) => setTimeout(() => {
+    let at = t0 + 600;
+    slides.forEach(sl => { const ms = slideMs(sl); setTimeout(() => {
       if (!alive()) return;
+      const credits = sl.teams && sl.teams.length > 12;   // muchos jugadores: los nombres suben como los créditos de una película
       box.innerHTML = `<div class="is-e">${sl.e}</div>${sl.t ? `<div class="is-t">${esc(sl.t)}</div>` : ''}${sl.big ? `<div class="is-big">${esc(sl.big)}</div>` : ''}`
         + (sl.s ? `<div class="is-s">${esc(sl.s)}</div>` : '')
-        + (sl.teams ? `<div class="is-teams">${sl.teams.map((t, k) => `<span style="${TC(t)}animation-delay:${(.3 + k * .25).toFixed(2)}s">${esc(L(t))}</span>`).join('')}</div>` : '');
-      box.className = 'in-slide'; void box.offsetWidth; box.classList.add('show');
+        + (sl.teams && !credits ? `<div class="is-teams">${sl.teams.map((t, k) => `<span style="${TC(t)}animation-delay:${(.3 + k * .25).toFixed(2)}s">${esc(L(t))}</span>`).join('')}</div>` : '')
+        + (credits ? `<div class="is-credits"><div class="cr-roll" style="animation-duration:${((ms - 900) / 1000).toFixed(1)}s">${sl.teams.map(t => `<span style="${TC(t)}">${esc(L(t))}</span>`).join('')}</div></div>` : '');
+      box.className = 'in-slide' + (credits ? ' is-cr' : ''); void box.offsetWidth; box.classList.add('show');
       if (sl.fx === 1) Pixel.burst(.5, .35, 30, .8);
       if (sl.fx === 2) { burst(); fireworks(4000); }
-      setTimeout(() => alive() && box.classList.add('hide'), SLIDE_MS - 500);
-    }, t0 + 600 + i * SLIDE_MS));
-    const end = t0 + 600 + slides.length * SLIDE_MS;
+      setTimeout(() => alive() && box.classList.add('hide'), ms - 500);
+    }, at); at += ms; });
+    const end = at;
     setTimeout(() => alive() && el.classList.add('out'), end - 300);
     setTimeout(() => {
       if (run !== introRun) return;
@@ -2030,16 +2081,20 @@ const TV = (() => {
   }
 
   function renderChips(sel, mode){
-    let html = '';
+    let html = '', n = 0;
     for (let t = 1; t <= S.tables; t++) {
       if (mode === 'open' && S.eligible && !S.eligible.includes(t)) continue;
       const claimed = !!S.claims[t], sent = t in S.bids;
+      if (!claimed && !sent) continue;   // individual: solo los jugadores que han entrado
+      n++;
       let cls = 'chip', sub;
-      if (mode === 'lobby') { if (claimed) cls += ' on'; sub = claimed ? '✓ ¡Lista!' : 'Esperando…'; }
-      else { if (sent) cls += ' sent'; else if (!claimed) cls += ' off'; sub = sent ? '🔒 Apuesta secreta' : (claimed ? 'Pensando… 🤔' : 'Sin portavoz'); if (S.jokers && S.jokers[t] === S.round && S.stage === 'normal') sub += ' · ⚡x2'; }
+      if (mode === 'lobby') { if (claimed) cls += ' on'; sub = claimed ? '✓ ¡Dentro!' : 'Esperando…'; }
+      else { if (sent) cls += ' sent'; else if (!claimed) cls += ' off'; sub = sent ? '🔒 Apuesta secreta' : (claimed ? 'Pensando… 🤔' : 'Fuera'); if (S.jokers && S.jokers[t] === S.round && S.stage === 'normal') sub += ' · ⚡x2'; }
       html += `<div class="${cls}" data-t="${t}" style="${TC(t)}"><div class="cn">${esc(L(t))}</div><div class="cs">${sub}</div></div>`;
     }
-    $(sel).innerHTML = html;
+    $(sel).innerHTML = html || (mode === 'lobby' ? '<div class="empty">Escanea el QR y escribe tu nombre para jugar 📱</div>' : '');
+    $(sel).classList.toggle('many', n > 12); $(sel).classList.toggle('lots', n > 30);
+    if (mode === 'lobby') $('#s-lobby').classList.toggle('crowd', n > 30);   // mucha gente: QR y título algo más pequeños para que quepan las fichas
   }
   function flashChip(t){ $$(`.chip[data-t="${t}"]`).forEach(c => { c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }); }
 
@@ -2053,7 +2108,7 @@ const TV = (() => {
     $('#s-question').classList.remove('has-photo'); $('#q-photo').removeAttribute('src');
     $('#q-foot').textContent = S.stage === 'tiebreak'
       ? `⚡ Solo juegan ${joinY(S.eligible.map(L))} · gana quien más se acerque y pasa a la gran final`
-      : '📱 Portavoces, móvil en mano… ¡las apuestas están a punto de abrirse!';
+      : '📱 Móvil en mano… ¡las apuestas están a punto de abrirse!';
     if (S.stage === 'normal' || S.stage === 'practice') Fotos.resolve(r).then(foto => { if (!foto || S.round !== r) return; $('#q-photo').src = foto; $('#s-question').classList.add('has-photo'); });
     $('#q-text').textContent = q.text || '';
     $('#q-unit').textContent = q.unit ? `Respuesta en ${q.unit === '€' ? (q.decimals ? 'euros (con céntimos)' : 'euros') : q.unit}` : '';
@@ -2103,13 +2158,30 @@ const TV = (() => {
     return [...ids].map(t => ({ t, v: (t in S.bids) ? S.bids[t] : null }))
       .sort((a, b) => (a.v === null) - (b.v === null) || (a.v ?? 0) - (b.v ?? 0) || a.t - b.t);
   }
-  function renderRevealGrid(hidden){
-    const list = revealEntries();
-    $('#rgrid').innerHTML = list.length ? list.map(e => `
+  // Individual: con muchos jugadores, tras el precio solo se ven los 10 mejores (los demás, en su móvil)
+  const isMany = () => revealEntries().length > 12;
+  function topEntries(){
+    const all = revealEntries(), r = S.result; if (!r) return all;
+    const aw = r.awards || {}, over = new Set(r.over || []);
+    const key = e => e.v === null ? 4e15 : over.has(e.t) ? 2e15 + Math.abs(e.v - (r.answer || 0)) : r.kind ? -(aw[e.t] || 0) : Math.abs(r.answer - e.v);
+    const sorted = [...all].sort((a, b) => key(a) - key(b) || a.t - b.t);
+    const good = sorted.filter(e => e.v !== null && !over.has(e.t)).slice(0, TOP_SHOW);
+    return good.length ? good : sorted.filter(e => e.v !== null).slice(0, TOP_SHOW);
+  }
+  function renderRevealGrid(hidden, top){
+    const all = revealEntries(), many = all.length > 12, cut = top && many && S.result;
+    const list = cut ? topEntries() : all;
+    const g = $('#rgrid'); g.classList.toggle('many', many && !cut); g.classList.toggle('lots', all.length > 30 && !cut); g.classList.toggle('top', !!cut);
+    let sum = '';
+    if (cut) {
+      const nOver = (S.result.over || []).length, nNo = all.filter(e => e.v === null).length, rest = all.length - list.length;
+      sum = `<div class="rcard rsum"><div class="rc-name">y ${rest} más</div><div class="rc-sub">😬 ${nOver} ${S.result.kind ? 'han fallado' : 'se han pasado'}${nNo ? ` · 😶 ${nNo} sin apuesta` : ''}</div><div class="rc-sub">📱 Cada uno ve su puesto en el móvil</div></div>`;
+    }
+    g.innerHTML = list.length ? list.map((e, i) => `
       <div class="rcard ${e.v === null ? 'nobid' : ''} ${hidden && e.v !== null ? 'hid' : ''}" data-t="${e.t}" style="${TC(e.t)}">
-        <div class="rc-name">${esc(L(e.t))}</div>${S.names[e.t] ? `<div class="rc-sub">Mesa ${e.t}</div>` : '<div class="rc-sub">&nbsp;</div>'}
+        <div class="rc-name">${esc(L(e.t))}</div><div class="rc-sub">${cut && !S.result.kind && !(S.result.over || []).includes(e.t) ? `${i + 1}º más cerca` : '&nbsp;'}</div>
         <div class="rc-val">${e.v === null ? 'Sin apuesta' : fmtBid(e.v, S.q)}</div><div class="rc-pts"></div>${S.stage === 'normal' && S.jokers && S.jokers[e.t] === S.round ? '<div class="rc-joker">⚡x2</div>' : ''}
-      </div>`).join('') : '<div class="empty">Ninguna mesa ha apostado 😶</div>';
+      </div>`).join('') + sum : '<div class="empty">Nadie ha apostado 😶</div>';
   }
   const card = t => $(`#rgrid .rcard[data-t="${t}"]`);
   function applyResult(){
@@ -2126,7 +2198,7 @@ const TV = (() => {
   /* --- regla del precio: todas las pujas sobre una escala y la aguja en el precio justo --- */
   function renderRuler(){
     const r = S.result, el = $('#ruler'), sc = $('#s-reveal');
-    const ents = r ? revealEntries().filter(e => e.v !== null) : [];
+    const ents = r ? (isMany() ? topEntries() : revealEntries()).filter(e => e.v !== null) : [];
     if (!r || !ents.length) { el.innerHTML = ''; el.classList.add('hidden'); sc.classList.remove('has-ruler'); return null; }
     const a = r.answer, vals = ents.map(e => e.v).concat(a);
     let lo = Math.min(...vals), hi = Math.max(...vals);
@@ -2156,7 +2228,7 @@ const TV = (() => {
     const tok = animTok; revealHead();
     const ans = $('#ans');
     if (mode === 'done') {
-      renderRevealGrid(false); $('#ans-lbl').textContent = 'EL PRECIO JUSTO ES';
+      renderRevealGrid(false, true); $('#ans-lbl').textContent = 'EL PRECIO JUSTO ES';
       ans.className = 'ans'; ans.textContent = fmtVal(S.result.answer, S.q); applyResult();
       const ap = renderRuler(); if (ap !== null) { $$('#ruler .pin').forEach(p => p.style.animationDelay = '0s'); $('#ruler .needle').style.transition = 'none'; rulerResult(ap); }
       return;
@@ -2167,7 +2239,8 @@ const TV = (() => {
     renderRevealGrid(mode === 'flip');
     if (mode !== 'flip') return;
     await sleep(1500);
-    for (const c of $$('#rgrid .rcard.hid')) { if (tok !== animTok) return; c.classList.remove('hid'); Sfx.pop(); await sleep(380); }
+    const hid = $$('#rgrid .rcard.hid'), step = Math.min(380, 9000 / Math.max(1, hid.length));   // con 40 jugadores, ~9 s en total
+    for (const c of hid) { if (tok !== animTok) return; c.classList.remove('hid'); Sfx.pop(); await sleep(step); }
   }
   function roll(el, target, ms, tok){
     return new Promise(res => {
@@ -2191,6 +2264,7 @@ const TV = (() => {
     ans.className = 'ans slam'; Sonidos.stop('redoble', 300); Sfx.fanfare(); burst();
     Voz.speak(Voz.val(r.answer, S.q));
     await sleep(900); if (tok !== animTok) return;
+    if (isMany()) renderRevealGrid(false, true);   // con muchos jugadores: ahora solo los 10 más cercanos
     // La regla: caen las pujas y la aguja recorre la escala hasta el precio justo
     const ap = renderRuler();
     if (ap !== null) {
@@ -2202,7 +2276,7 @@ const TV = (() => {
       $('#ruler .over-zone').style.width = (100 - ap) + '%';
     }
     await sleep(400);
-    for (const t of r.over) { if (tok !== animTok) return; const c = card(t), p = $(`#ruler .pin[data-t="${t}"]`); if (c) c.classList.add('over'); if (p) p.classList.add('over'); if (c || p) Sfx.buzz(); await sleep(420); }
+    for (const t of r.over) { if (tok !== animTok) return; const c = card(t), p = $(`#ruler .pin[data-t="${t}"]`); if (c) c.classList.add('over'); if (p) p.classList.add('over'); if (c || p) { Sfx.buzz(); await sleep(420); } }
     await sleep(500); if (tok !== animTok) return;
     applyResult();
     r.winners.forEach(t => { const p = $(`#ruler .pin[data-t="${t}"]`); if (p) p.classList.add('win'); });
@@ -2231,7 +2305,7 @@ const TV = (() => {
   const orderChip = (i, r) => `<div class="oc"><b>${ORDER_L[i]}</b><span>${esc((S.q.items || [])[i] || '')}</span><em>${esc(fmtVal(r.prices[i], S.q))}</em></div>`;
   function altHead(r){ return r.kind === 'hilo' ? (r.correct ? `⬆ ¡ERA MÁS DE ${fmtVal(S.q.shown, S.q)}!` : `⬇ ¡ERA MENOS DE ${fmtVal(S.q.shown, S.q)}!`) : 'EL ORDEN CORRECTO ES'; }
   function revealAltDone(){
-    const r = S.result, ans = $('#ans'); revealHead(); renderRevealGrid(false);
+    const r = S.result, ans = $('#ans'); revealHead(); renderRevealGrid(false, true);
     $('#ruler').classList.add('hidden'); $('#s-reveal').classList.remove('has-ruler');
     $('#ans-lbl').textContent = altHead(r);
     if (r.kind === 'hilo') { ans.className = 'ans'; ans.textContent = fmtVal(r.answer, S.q); }
@@ -2259,27 +2333,29 @@ const TV = (() => {
       Sfx.fanfare(); burst();
     }
     await sleep(900); if (tok !== animTok) return;
-    for (const t of r.over) { if (tok !== animTok) return; const c = card(t); if (c) { c.classList.add('over', 'miss'); Sfx.buzz(); } await sleep(300); }
+    if (isMany()) renderRevealGrid(false, true);
+    for (const t of r.over) { if (tok !== animTok) return; const c = card(t); if (c) { c.classList.add('over', 'miss'); Sfx.buzz(); await sleep(300); } }
     await sleep(400); if (tok !== animTok) return;
     applyResult();
     const n = r.winners.length, who = r.winners.map(L).join(' y ');
     if (r.none) showBanner('NADIE CONTESTÓ', '🤷', '', 2500);
     else if (!n) { fx('fallo', Sfx.sad); showBanner('¡NADIE ACIERTA!', r.kind === 'order' ? 'NI UNA EN SU SITIO' : 'TODOS SE EQUIVOCARON', 'red', 3200); }
-    else if (r.kind === 'hilo') { fx('acierto', Sfx.fanfare); fireworks(2500); showBanner(n === 1 ? who : `${n} MESAS`, n === 1 ? '¡LA ÚNICA QUE ACIERTA!' : `ACIERTAN · +${100 * (r.mult || 1)} PUNTOS`, 'gold', 3400); }
-    else { fx('acierto', Sfx.fanfare); fireworks(r.exact ? 5000 : 2500); showBanner(n > 2 ? `${n} MESAS` : who, r.exact ? '🎯 ¡ORDEN PERFECTO!' : `EL MEJOR ORDEN · ${r.best} DE 4`, 'gold', 3600); }
+    else if (r.kind === 'hilo') { fx('acierto', Sfx.fanfare); fireworks(2500); showBanner(n === 1 ? who : `${n} JUGADORES`, n === 1 ? '¡EL ÚNICO QUE ACIERTA!' : `ACIERTAN · +${100 * (r.mult || 1)} PUNTOS`, 'gold', 3400); }
+    else { fx('acierto', Sfx.fanfare); fireworks(r.exact ? 5000 : 2500); showBanner(n > 2 ? `${n} JUGADORES` : who, r.exact ? '🎯 ¡ORDEN PERFECTO!' : `EL MEJOR ORDEN · ${r.best} DE 4`, 'gold', 3600); }
   }
 
   let racing = false;
   function renderRanking(anim){
     animTok++; const tok = animTok; racing = false;
-    const rows = standings(S), max = Math.max(1, ...rows.map(r => r.s));
+    const all = standings(S), rows = all.slice(0, 20);   // individual: top 20 en la tele (cada uno ve su puesto en el móvil)
     const done = Math.min(S.round, S.total), left = S.total - done;
     $('#rk-sub').textContent = S.round
       ? `Tras la ronda ${done} de ${S.total}${left > 0 ? ` · quedan ${left}` : ''} · 🎁 Quien lidere al final juega el escaparate de la cesta`
-      : '🎁 La mesa con más puntos al final juega el escaparate de la cesta';
+      : '🎁 Quien tenga más puntos al final juega el escaparate de la cesta';
+    if (all.length > 20) $('#rk-sub').textContent += ` · Top 20 de ${all.length}`;
     const n = rows.length, list = $('#rk-list');
     $('#rk-step').textContent = '';
-    if (!n) { list.classList.remove('race'); list.style.height = ''; list.innerHTML = '<div class="empty">Todavía no hay mesas jugando</div>'; return; }
+    if (!n) { list.classList.remove('race', 'two'); list.style.height = ''; list.innerHTML = '<div class="empty">Todavía no hay nadie jugando</div>'; return; }
     // «Carrera de puntos»: se reproduce la partida ronda a ronda y las barras se adelantan
     const ids = rows.map(r => r.t), steps = [];
     if (anim) {
@@ -2288,12 +2364,13 @@ const TV = (() => {
       (S.history || []).forEach(h => { for (const t in h.awards) if (t in acc) acc[t] += h.awards[t]; steps.push({ lbl: `RONDA ${h.round}`, sc: { ...acc } }); });
     }
     steps.push({ lbl: '', sc: Object.fromEntries(rows.map(r => [r.t, r.s])) });   // marcador real (incluye ajustes manuales)
-    const rowH = Math.min(7.5, 64 / n - 1), gap = 1;
-    list.classList.add('race'); list.style.height = (n * (rowH + gap)) + 'vh';
+    const two = n > 10, per = two ? Math.ceil(n / 2) : n;   // más de 10: dos columnas (1-10 | 11-20)
+    const rowH = Math.min(7.5, 64 / per - 1), gap = 1;
+    list.classList.add('race'); list.classList.toggle('two', two); list.style.height = (per * (rowH + gap)) + 'vh';
     list.innerHTML = rows.map(r => `
       <div class="rrow" data-t="${r.t}" style="${TC(r.t)}height:${rowH.toFixed(2)}vh">
         <div class="rpos"></div>
-        <div class="rname">${esc(L(r.t))}${S.names[r.t] ? `<small>Mesa ${r.t}</small>` : ''}</div>
+        <div class="rname">${esc(L(r.t))}</div>
         <div class="rbar"><i></i></div>
         <div class="rpts">0</div>
       </div>`).join('');
@@ -2303,7 +2380,7 @@ const TV = (() => {
       const max = Math.max(1, ...Object.values(sc));
       order.forEach((t, i) => {
         const row = list.querySelector(`.rrow[data-t="${t}"]`), pos = 1 + order.filter(o => sc[o] > sc[t]).length;
-        row.style.transform = `translateY(${(i * (rowH + gap)).toFixed(2)}vh)`;
+        row.style.transform = `translate(${two && i >= per ? 'calc(100% + 1.6vw)' : '0'}, ${((i % per) * (rowH + gap)).toFixed(2)}vh)`;
         row.querySelector('.rbar i').style.width = (sc[t] / max * 100).toFixed(1) + '%';
         row.querySelector('.rpos').textContent = medal(pos);
         row.classList.toggle('lead', pos === 1 && sc[t] > 0);
@@ -2336,11 +2413,11 @@ const TV = (() => {
     const ranked = rows.filter(r => r.s > 0), p1 = ranked[0], p2 = ranked[1], p3 = ranked[2];
     const col = (r, cls, n) => r ? `<div class="pcol ${cls}" style="${TC(r.t)}"><div class="pname">${esc(L(r.t))}</div><div class="ppts">${fmtNum(r.s)} pts</div><div class="pblock">${n}</div></div>` : `<div class="pcol ${cls}"></div>`;
     $('#podium').innerHTML = col(p2, 'p2', 2) + col(p1, 'p1', 1) + col(p3, 'p3', 3);
-    $('#fin-rest').innerHTML = ranked.slice(3).map(r => `<span>${r.pos}º ${esc(L(r.t))} · ${fmtNum(r.s)}</span>`).join('');
+    $('#fin-rest').innerHTML = ranked.slice(3, 15).map(r => `<span>${r.pos}º ${esc(L(r.t))} · ${fmtNum(r.s)}</span>`).join('') + (ranked.length > 15 ? `<span>… y ${ranked.length - 15} más</span>` : '');
     const played = S.stage === 'final' && S.finalDone, tie = !played && top.length > 1;
     const winText = played ? (S.prize ? `🎁 ¡LA CESTA ES PARA ${L(S.prize)}! 🎁` : 'Nadie se lleva la cesta… 😱')
       : !top.length ? 'Todavía no hay puntos' : tie ? `¡EMPATE ENTRE ${top.map(r => L(r.t)).join(' Y ')}! → RONDA DE DESEMPATE` : `🏆 ¡${L(top[0].t)} PASA AL ESCAPARATE FINAL!`;
-    $('#fin-pre').textContent = played ? 'Y la Cesta de Navidad es para…' : 'Y la mesa que juega el escaparate final es…';
+    $('#fin-pre').textContent = played ? 'Y la Cesta de Navidad es para…' : 'Y quien juega el escaparate final es…';
     const cols = { p3: $('#podium .p3'), p2: $('#podium .p2'), p1: $('#podium .p1') };
     if (!anim) { $('#fin-pre').classList.add('show'); Object.values(cols).forEach(c => c.classList.add('show')); $('#fin-win').textContent = winText; return; }
     $('#fin-pre').classList.remove('show'); $('#fin-win').textContent = '';
@@ -2573,20 +2650,15 @@ const Player = (() => {
     st = s; firstState = true;
     $('#player .m-head .logo').textContent = s.revealed === false ? 'CENA DE NAVIDAD' : 'EL PRECIO JUSTO';   // sorpresa hasta la intro
     if (s.phase === 'open') { const d = Date.now() + s.remaining; if (Math.abs(d - deadline) > 500) deadline = d; }
-    if (autoMesa && !pending) {
-      const t = autoMesa; autoMesa = null;
-      try { history.replaceState(null, '', location.pathname + '?mode=player&sala=' + SALA + (DEV ? '&dev=' + DEV : '')); } catch(e){}
-      if (t >= 1 && t <= s.tables && table !== t) {
-        if (s.claims[t] && s.claims[t] !== myH) toast(`La Mesa ${t} ya tiene portavoz`, 'err');
-        else claim(t);
-      }
-    }
-    if (table && s.claims[table] !== myH && !pending) { table = null; store.del('pj_table'); toast('Tu mesa se ha liberado. Elige de nuevo.', 'err'); }
+    if (autoMesa) { autoMesa = null; try { history.replaceState(null, '', location.pathname + '?mode=player&sala=' + SALA + (DEV ? '&dev=' + DEV : '')); } catch(e){} }
+    // Individual: si este móvil ya estaba dentro (recarga, otra pestaña…), recupera su plaza
+    if (!table && !pending) { const mine = Object.keys(s.claims || {}).find(k => s.claims[k] === myH); if (mine) { table = +mine; store.set('pj_table', table); } }
+    if (table && s.claims[table] !== myH && !pending) { table = null; store.del('pj_table'); toast('Has salido de la partida. Escribe tu nombre para volver a entrar.', 'err'); }
     if (wasPhase && wasPhase !== s.phase && navigator.vibrate) navigator.vibrate(s.phase === 'reveal' ? [80, 60, 80] : 60);
     render();
   }
   function render(){
-    $('#p-tag').innerHTML = table ? `<b>${esc(L(table))}</b>${st && st.names[table] ? 'Mesa ' + table : 'Portavoz'}` : '';
+    $('#p-tag').innerHTML = table ? `<b>${esc(L(table))}</b>Jugando` : '';
     $('#p-leave').classList.toggle('hidden', !table);
     if (!st) return show('p-connecting');
     if (!table) return renderJoin();
@@ -2602,26 +2674,27 @@ const Player = (() => {
     return renderRank();
   }
   function renderJoin(){
-    show('p-join');
-    let h = '';
-    for (let t = 1; t <= st.tables; t++) {
-      const taken = st.claims[t] && st.claims[t] !== myH;
-      h += `<button class="tbtn ${taken ? 'taken' : ''}" data-t="${t}">${esc(L(t))}<small>${taken ? 'Ya tiene portavoz' : st.names[t] ? 'Mesa ' + t : 'Libre'}</small></button>`;
-    }
-    $('#p-tables').innerHTML = h;
+    if (view !== 'p-join') { show('p-join'); if (!$('#p-join-in').value) $('#p-join-in').value = store.get('pj_myname') || ''; }
+    $('#p-join-ok').disabled = !!pending;
+    $('#p-join-ok').textContent = pending ? 'Entrando…' : '¡A JUGAR!';
   }
-  function claim(t){
-    pending = t; Bus.send('claim', { table: t, device: dev, name: '' }).then(r => { if (r !== 'ok') { pending = null; toast('Sin conexión. Inténtalo otra vez.', 'err'); } });
-    setTimeout(() => { if (pending === t) { pending = null; toast('La pantalla no responde. ¿Está abierta?', 'err'); } }, 5000);
+  // Individual: se entra con el nombre y la TV da una plaza libre
+  function join(){
+    if (pending) return;
+    const n = cleanName($('#p-join-in').value);
+    if (n.length < 2) { toast('Escribe tu nombre 🙂', 'err'); $('#p-join-in').focus(); return; }
+    store.set('pj_myname', n); $('#p-join-in').blur();
+    pending = 'auto'; renderJoin();
+    Bus.send('claim', { table: 0, device: dev, name: n }).then(r => { if (r !== 'ok') { pending = null; renderJoin(); toast('Sin conexión. Inténtalo otra vez.', 'err'); } });
+    setTimeout(() => { if (pending === 'auto') { pending = null; renderJoin(); toast('La pantalla no responde. ¿Está abierta?', 'err'); } }, 6000);
   }
   function onClaimRes(p){
     if (p.device !== dev) return;
-    const t = pending; pending = null;
+    pending = null;
     if (!p.ok) { toast(p.reason || 'No se pudo', 'err'); return render(); }
     table = p.table; store.set('pj_table', table);
     if (navigator.vibrate) navigator.vibrate(80);
-    keepAwake();
-    if (t) openName();
+    keepAwake(); view = '';
     render();
   }
   // Emoji y color de la mesa
@@ -2636,7 +2709,9 @@ const Player = (() => {
     show('p-name');
   }
   function saveName(skip){
-    const n = skip ? '' : cleanName($('#p-name-in').value);
+    if (skip) { view = ''; return render(); }
+    const n = cleanName($('#p-name-in').value) || (st && st.names[table]) || '';
+    if (n) store.set('pj_myname', n);
     Bus.send('rename', { table, device: dev, name: n, emoji: pickE, color: pickC });
     view = ''; render();
   }
@@ -2648,24 +2723,24 @@ const Player = (() => {
     $('#pw-q').textContent = '';
     if (st.phase === 'showcase') {
       $('#pw-emoji').textContent = me ? '🤩' : '🎁';
-      $('#pw-title').textContent = me ? '¡Jugáis el escaparate final!' : '¡Mirad la pantalla!';
-      $('#pw-sub').textContent = me ? `Fijaos bien en cada producto: tendréis que decir cuánto vale la cesta. Sin pasaros… y a menos de un ${pctTxt}.` : `${L(f)} juega el escaparate final por la cesta 🎁`;
+      $('#pw-title').textContent = me ? '¡Juegas el escaparate final!' : '¡Mira la pantalla!';
+      $('#pw-sub').textContent = me ? `Fíjate bien en cada producto: tendrás que decir cuánto vale la cesta. Sin pasarte… y a menos de un ${pctTxt}.` : `${L(f)} juega el escaparate final por la cesta 🎁`;
     } else if (fin && st.phase === 'verdict' && st.finalDone) {
       $('#pw-emoji').textContent = st.prize ? '🎁' : '😱';
       $('#pw-title').textContent = st.prize ? `¡La cesta es para ${L(st.prize)}!` : 'Nadie se lleva la cesta';
       $('#pw-sub').textContent = st.finalAns ? `Valía ${fmtVal(st.finalAns, st.q)}` : '';
     } else if (fin && me && st.phase === 'verdict') {
       $('#pw-emoji').textContent = '↪️';
-      $('#pw-title').textContent = '¡REBOTE! Os toca a vosotros';
-      $('#pw-sub').textContent = 'Preparad vuestra puja: en nada se abre. Fijaos en lo que ha dicho la mesa anterior 👀';
+      $('#pw-title').textContent = '¡REBOTE! Te toca a ti';
+      $('#pw-sub').textContent = 'Prepara tu puja: en nada se abre. Fíjate en lo que ha dicho el anterior 👀';
     } else if (fin && st.phase === 'verdict') {
       $('#pw-emoji').textContent = '↪️';
       $('#pw-title').textContent = `¡Rebote! Ahora juega ${L(f)}`;
-      $('#pw-sub').textContent = 'La mesa anterior ha fallado… ¡atentos a la pantalla!';
+      $('#pw-sub').textContent = 'El anterior ha fallado… ¡atento a la pantalla!';
     } else if (fin) {
       $('#pw-emoji').textContent = '🤞';
       $('#pw-title').textContent = `${L(f)} está jugando el escaparate`;
-      $('#pw-sub').textContent = 'Si falla, la cesta rebota a la siguiente mesa de la clasificación… ¡atentos!';
+      $('#pw-sub').textContent = 'Si falla, la cesta rebota al siguiente de la clasificación… ¡atento, que puedes ser tú!';
     } else {
       $('#pw-emoji').textContent = '⚡';
       $('#pw-title').textContent = 'Desempate en juego';
@@ -2678,12 +2753,12 @@ const Player = (() => {
     show('p-result');
     const tr = st.tries || [], last = tr[tr.length - 1]; if (!last) return;
     const mine = last.t === table, won = st.prize === table;
-    const map = { win: ['🎁', '¡LA CESTA ES VUESTRA!'], over: ['💥', '¡Os pasasteis!'], short: ['📉', '¡Os quedasteis cortos!'], none: ['😶', 'No llegasteis a pujar'] };
-    const [e, t] = mine ? map[last.verdict] : ['👀', 'Mirad la pantalla'];
+    const map = { win: ['🎁', '¡LA CESTA ES TUYA!'], over: ['💥', '¡Te pasaste!'], short: ['📉', '¡Te quedaste corto!'], none: ['😶', 'No llegaste a pujar'] };
+    const [e, t] = mine ? map[last.verdict] : ['👀', 'Mira la pantalla'];
     $('#pr-emoji').textContent = e; $('#pr-title').textContent = t; $('#pr-pts').textContent = '';
-    $('#pr-kv').innerHTML = (mine && last.v !== null ? `<span>Vuestra puja</span><b>${esc(fmtVal(last.v, st.q))}</b>` : '') +
+    $('#pr-kv').innerHTML = (mine && last.v !== null ? `<span>Tu puja</span><b>${esc(fmtVal(last.v, st.q))}</b>` : '') +
       (st.finalDone && st.finalAns ? `<span>Precio de la cesta</span><b>${esc(fmtVal(st.finalAns, st.q))}</b>` : '');
-    $('#pr-pos').textContent = won ? '¡Enhorabuena! 🎉' : mine && !st.finalDone ? 'La cesta rebota a la siguiente mesa…' : '';
+    $('#pr-pos').textContent = won ? '¡Enhorabuena! 🎉' : mine && !st.finalDone ? 'La cesta rebota al siguiente de la clasificación…' : '';
     if (isNew && won) fireworks(5000);
   }
   function renderWait(){
@@ -2691,10 +2766,10 @@ const Player = (() => {
     const q = st.phase === 'question' && st.q;
     $('#pw-emoji').textContent = q ? (q.emoji || '💰') : '🎄';
     $('#pw-badge').innerHTML = q ? `<span class="badge red">${roundLabel(st)}</span>${q.mult > 1 ? ` <span class="badge gold">⭐ x${q.mult}</span>` : ''}` : '';
-    $('#pw-title').textContent = q ? '¡Atentos a la pantalla!' : (st.round ? '¡Seguimos en un momento!' : '¡Mesa lista! 🎉');
+    $('#pw-title').textContent = q ? '¡Atento a la pantalla!' : (st.round ? '¡Seguimos en un momento!' : `¡Estás dentro, ${(st.names[table] || 'crack').split(' ')[0]}! 🎉`);
     $('#pw-q').textContent = q ? q.text : '';
-    $('#pw-sub').textContent = q ? 'En nada se abren las apuestas. Id pensando la cifra 🤔'
-      : st.revealed === false ? 'Mirad la pantalla grande… ¡se viene una sorpresa! 🤫' : 'Cuando el presentador abra la ronda, aquí podréis apostar.';
+    $('#pw-sub').textContent = q ? 'En nada se abren las apuestas. Ve pensando la cifra 🤔'
+      : st.revealed === false ? 'Mira la pantalla grande… ¡se viene una sorpresa! 🤫' : 'Cuando el presentador abra la ronda, aquí podrás apostar.';
     $('#pw-rename').classList.toggle('hidden', !!q);
   }
   function renderBid(){
@@ -2703,7 +2778,7 @@ const Player = (() => {
       bidKey = key; show('p-bid');
       const q = st.q;
       $('#pb-badge').innerHTML = `<span class="badge red">${roundLabel(st)}</span>${q.mult > 1 ? ` <span class="badge gold">⭐ x${q.mult}</span>` : ''}` +
-        (st.stage === 'final' ? `<p class="m-sub" style="margin-top:8px">🎯 Sin pasaros… y a menos de un ${pctTxt} del precio</p>` : '');
+        (st.stage === 'final' ? `<p class="m-sub" style="margin-top:8px">🎯 Sin pasarte… y a menos de un ${pctTxt} del precio</p>` : '');
       $('#pb-q').textContent = (q.emoji ? q.emoji + ' ' : '') + q.text;
       $('#pb-unit').textContent = q.unit === '€' ? '€' : '';
       $('#pb-in').inputMode = q.decimals ? 'decimal' : 'numeric';
@@ -2748,7 +2823,7 @@ const Player = (() => {
   function preview(){
     if (!st || !st.q) return;
     const v = parseNum($('#pb-in').value, st.q.decimals);
-    $('#pb-prev').innerHTML = v === null ? (st.q.unit ? `En ${esc(st.q.unit === '€' ? 'euros' : st.q.unit)}` : '') : isNaN(v) ? '⚠️ Solo números' : `Vais a apostar: <b>${esc(fmtVal(v, st.q))}</b>`;
+    $('#pb-prev').innerHTML = v === null ? (st.q.unit ? `En ${esc(st.q.unit === '€' ? 'euros' : st.q.unit)}` : '') : isNaN(v) ? '⚠️ Solo números' : `Vas a apostar: <b>${esc(fmtVal(v, st.q))}</b>`;
   }
   function setStatus(msg, cls){ const s = $('#pb-status'); s.textContent = msg; s.className = 'status ' + (cls || ''); }
   // «Ordena»: lista con flechas (de más barato, arriba, a más caro, abajo)
@@ -2803,12 +2878,20 @@ const Player = (() => {
   function renderClosed(){
     show('p-closed');
     const v = myBid();
-    $('#pc-msg').innerHTML = v !== null ? `Vuestra respuesta: <b style="color:#fff">${esc(fmtBid(v, st.q))}</b>` : '😬 No llegasteis a apostar en esta ronda';
+    $('#pc-msg').innerHTML = v !== null ? `Tu respuesta: <b style="color:#fff">${esc(fmtBid(v, st.q))}</b>` : '😬 No llegaste a apostar en esta ronda';
   }
   function posLine(){
     const rows = standings(st), me = rows.find(r => r.t === table);
     if (!me) return '';
-    return `${medal(me.pos)} Vais ${me.pos}º de ${rows.length} con ${fmtNum(me.s)} puntos`;
+    return `${medal(me.pos)} En la general vas ${me.pos}º de ${rows.length} con ${fmtNum(me.s)} puntos`;
+  }
+  // Puesto en ESTA ronda (precio): entre los que no se pasan, por cercanía; los empates comparten puesto
+  function roundPlace(r, v){
+    if (v === null || r.kind || r.tie || (r.over || []).includes(table)) return '';
+    const vals = Object.entries(st.bids || {}).filter(([t]) => !(r.over || []).includes(+t)).map(([, x]) => x);
+    if (!vals.length) return '';
+    const pos = 1 + vals.filter(x => x > v + 1e-9).length;
+    return `🎯 En esta ronda has quedado ${pos}º de ${Object.keys(st.bids || {}).length}`;
   }
   function renderResult(){
     const isNew = view !== 'p-result';
@@ -2818,28 +2901,30 @@ const Player = (() => {
     if (r.kind) {   // «¿Más o menos?» y «Ordena»
       const hits = r.kind === 'order' ? (r.hits || {})[table] || 0 : 0;
       if (v === null) { e = '😶'; t = 'Sin respuesta'; }
-      else if (r.kind === 'hilo') { e = r.winners.includes(table) ? '🏆' : '💥'; t = r.winners.includes(table) ? '¡Acertasteis!' : '¡Fallasteis!'; }
+      else if (r.kind === 'hilo') { e = r.winners.includes(table) ? '🏆' : '💥'; t = r.winners.includes(table) ? '¡Acertaste!' : '¡Fallaste!'; }
       else { e = hits === 4 ? '🎯' : hits ? '👏' : '😅'; t = hits === 4 ? '¡ORDEN PERFECTO!' : hits ? `${hits} de 4 en su sitio` : 'Ninguno en su sitio'; }
       $('#pr-emoji').textContent = e; $('#pr-title').textContent = t; $('#pr-pts').textContent = pts ? `+${pts}` : '';
       $('#pr-kv').innerHTML = (r.kind === 'hilo' ? `<span>Precio real</span><b>${esc(fmtVal(r.answer, st.q))}</b><span>Era</span><b>${r.correct ? '⬆ MÁS' : '⬇ MENOS'} de ${esc(fmtVal(st.q.shown, st.q))}</b>`
-        : `<span>Orden correcto</span><b>${esc(fmtBid(r.correct, st.q))}</b>`) + (v !== null ? `<span>Vuestra respuesta</span><b>${esc(fmtBid(v, st.q))}</b>` : '');
+        : `<span>Orden correcto</span><b>${esc(fmtBid(r.correct, st.q))}</b>`) + (v !== null ? `<span>Tu respuesta</span><b>${esc(fmtBid(v, st.q))}</b>` : '');
       $('#pr-pos').textContent = posLine();
       if (isNew && pts) Pixel.burst(.5, .3, 50, .8);
       return;
     }
     if (v === null) { e = '😶'; t = 'Sin apuesta'; }
-    else if (r.over.includes(table)) { e = '💥'; t = '¡Os pasasteis!'; }
-    else if (r.tie && r.winners.includes(table)) { e = r.winners.length > 1 ? '⚡' : '🚀'; t = r.winners.length > 1 ? '¡Sigue el empate!' : '¡Pasáis a la gran final!'; }
-    else if (r.tie) { e = '😅'; t = 'Os quedáis a las puertas'; }
-    else if (r.winners.includes(table)) { e = r.exact ? '🎯' : '🏆'; t = r.exact ? '¡PRECIO EXACTO!' : '¡Ganáis la ronda!'; }
+    else if (r.over.includes(table)) { e = '💥'; t = '¡Te pasaste!'; }
+    else if (r.tie && r.winners.includes(table)) { e = r.winners.length > 1 ? '⚡' : '🚀'; t = r.winners.length > 1 ? '¡Sigue el empate!' : '¡Pasas a la gran final!'; }
+    else if (r.tie) { e = '😅'; t = 'Te quedas a las puertas'; }
+    else if (r.winners.includes(table)) { e = r.exact ? '🎯' : '🏆'; t = r.exact ? '¡PRECIO EXACTO!' : '¡Ganas la ronda!'; }
     else if (pts) { e = '👏'; t = '¡Buen tiro!'; }
     else { e = '😅'; t = 'Esta vez no'; }
     $('#pr-emoji').textContent = e; $('#pr-title').textContent = t;
     $('#pr-pts').textContent = pts ? `+${pts}` : '';
     const diff = v === null ? null : v - r.answer;
     $('#pr-kv').innerHTML = `<span>Precio justo</span><b>${esc(fmtVal(r.answer, st.q))}</b>` +
-      (v !== null ? `<span>Vuestra apuesta</span><b>${esc(fmtVal(v, st.q))}</b>` + (diff ? `<span>${diff > 0 ? 'Os pasasteis por' : 'Os quedasteis a'}</span><b>${esc(fmtVal(Math.abs(diff), st.q))}</b>` : '') : '');
-    $('#pr-pos').textContent = r.practice ? '🧪 Era la ronda de práctica: no puntúa. ¡Ahora va en serio!' : posLine();
+      (v !== null ? `<span>Tu apuesta</span><b>${esc(fmtVal(v, st.q))}</b>` + (diff ? `<span>${diff > 0 ? 'Te pasaste por' : 'Te quedaste a'}</span><b>${esc(fmtVal(Math.abs(diff), st.q))}</b>` : '') : '');
+    const place = roundPlace(r, v);
+    $('#pr-pos').innerHTML = r.practice ? esc(`🧪 Era la ronda de práctica: no puntúa. ${place ? place.replace('has quedado', 'habrías quedado') + '. ' : ''}¡Ahora va en serio!`)
+      : [place, posLine()].filter(Boolean).map(esc).join('<br>');
     if (isNew && pts) Pixel.burst(.5, .3, 50, .8);
   }
   let rankKey = '';
@@ -2849,15 +2934,16 @@ const Player = (() => {
     const won = fin && st.stage === 'final' && st.finalDone ? st.prize === table : false;
     const isNew = rankKey !== st.phase + st.round; rankKey = st.phase + st.round;
     $('#pk-emoji').textContent = won ? '🎁' : me && me.pos <= 3 && me.s > 0 ? medal(me.pos) : '📊';
-    $('#pk-title').textContent = won ? '¡LA CESTA ES VUESTRA!' : fin ? '¡Gran final!' : st.phase === 'awards' ? '🏅 Premios de la noche: ¡mirad la pantalla!' : 'Clasificación';
+    $('#pk-title').textContent = won ? '¡LA CESTA ES TUYA!' : fin ? '¡Gran final!' : st.phase === 'awards' ? '🏅 Premios de la noche: ¡mira la pantalla!' : 'Clasificación';
     $('#pk-pts').textContent = me ? `${fmtNum(me.s)} pts` : '';
-    $('#pk-sub').textContent = me ? `Puesto ${me.pos} de ${rows.length}` : 'Mirad la pantalla';
+    $('#pk-sub').textContent = me ? `Vas ${me.pos}º de ${rows.length}` : 'Mira la pantalla';
     if (won && isNew) fireworks(4000);
   }
 
   function start(){
     $('#player').classList.remove('hidden');
-    $('#p-tables').addEventListener('click', e => { const b = e.target.closest('.tbtn'); if (b) claim(+b.dataset.t); });
+    $('#p-join-ok').onclick = join;
+    $('#p-join-in').addEventListener('keydown', e => { if (e.key === 'Enter') join(); });
     $('#p-name-ok').onclick = () => saveName(false);
     $('#p-name-skip').onclick = () => saveName(true);
     $('#p-name-in').addEventListener('keydown', e => { if (e.key === 'Enter') saveName(false); });
@@ -2869,7 +2955,7 @@ const Player = (() => {
     $('#pb-send').onclick = sendBid;
     $('#pb-joker').onclick = toggleJoker;
     $('#pb-alt').addEventListener('click', onAlt);
-    $('#p-leave').onclick = () => { if (!confirm('¿Dejar la mesa? Otro móvil podrá cogerla.')) return; Bus.send('leave', { table, device: dev }); table = null; store.del('pj_table'); view = ''; render(); };
+    $('#p-leave').onclick = () => { if (!confirm('¿Salir de la partida? Si vuelves a entrar desde este móvil, recuperas tus puntos.')) return; Bus.send('leave', { table, device: dev }); table = null; store.del('pj_table'); view = ''; render(); };
     show('p-connecting');
     Bus.start({ state: onState, 'claim-res': onClaimRes, 'bid-ack': onAck }, s => {
       $('#p-dot').className = 'dot ' + (s === 'SUBSCRIBED' ? 'ok' : s === 'CONNECTING' ? '' : 'bad');
@@ -3035,7 +3121,7 @@ const Remote = (() => {
       : fmtVal(a, q);
     const claimed = Object.keys(st.claims).length;
     $('#rn-recv').textContent = `${st.received.length}/${st.eligible ? st.eligible.length : claimed}`;
-    $('#r-tcount').textContent = st.tables;
+    $('#r-tcount').textContent = Object.keys(st.claims || {}).length;
     // Guion del presentador: visible mientras la pregunta está en pantalla (o el escaparate)
     const g = String((st.stage === 'final' ? X.final.guion : (qOf() || {}).guion) || '').trim();   // qOf también cubre práctica (ronda 0) y desempate
     const showG = !!g && ['question', 'open', 'showcase'].includes(st.phase);
@@ -3043,15 +3129,18 @@ const Remote = (() => {
     renderActions(); renderTables(); markCurrentQ();
   }
   function renderTables(){
+    if (!$('#r-tables-box').open) return;   // con 40 jugadores, solo se pinta si está desplegado
     let h = '';
-    for (let t = 1; t <= st.tables; t++) {
+    const ids = []; for (let t = 1; t <= st.tables; t++) if (st.claims[t] || st.scores[t]) ids.push(t);
+    ids.sort((a, b) => (st.scores[b] || 0) - (st.scores[a] || 0) || a - b);
+    for (const t of ids) {
       const c = !!st.claims[t], sc = st.scores[t] || 0, got = st.received.includes(t);
       const jk = st.jokers && st.jokers[t] ? (st.jokers[t] === st.round ? ' · ⚡x2 ahora' : ` · ⚡ usado (R${st.jokers[t]})`) : '';
       const bid = (st.bids && (t in st.bids) ? ' · ' + fmtBid(st.bids[t], st.q) : got ? ' · ✓ apostó' : '') + jk;
       h += `<div class="trow"><div><div class="tn">${c ? '🟢' : '⚪'} ${esc(L(t))}</div><div class="ti">${fmtNum(sc)} pts${bid}</div></div>
         <div class="tb"><button data-sc="${t}" data-d="-10">−10</button><button data-sc="${t}" data-d="10">+10</button>${c ? `<button data-rel="${t}">🚪</button>` : ''}</div></div>`;
     }
-    $('#r-tlist').innerHTML = h;
+    $('#r-tlist').innerHTML = h || '<p class="m-sub small">Todavía no ha entrado nadie.</p>';
   }
   function timerLoop(){
     if (st && st.phase === 'open') $('#rn-timer').textContent = '⏱️ ' + Math.ceil(Math.max(0, deadline - Date.now()) / 1000) + ' s';
@@ -3105,7 +3194,7 @@ const Remote = (() => {
           <label>Segundos<input class="field" data-k="time" type="number" min="5" max="300" value="${f.time}"></label>
           <label>💰 Precio de la cesta (€)<input class="field" data-k="answer" inputmode="decimal" value="${av(f.answer)}" placeholder="Obligatorio"></label>
           ${prev(f.answer, { unit: '€', decimals: 2 })}
-          <div class="full muted small">Se la lleva si no se pasa y queda a menos de un ${pctTxt} por debajo. Si falla, rebota a la siguiente mesa de la clasificación.</div>
+          <div class="full muted small">Se la lleva si no se pasa y queda a menos de un ${pctTxt} por debajo. Si falla, rebota al siguiente jugador de la clasificación.</div>
         </div>
       </div>
       <div class="qitem" data-x="tie">
@@ -3206,12 +3295,13 @@ const Remote = (() => {
     $$('.r-sec [data-act]').forEach(b => b.onclick = () => cmd(b.dataset.act));
     $('#r-tminus').onclick = () => st && cmd('tables', { n: st.tables - 1 });
     $('#r-tplus').onclick = () => st && cmd('tables', { n: st.tables + 1 });
-    $('#r-bots').onclick = () => cmd('bots', { n: 6 });
-    $('#r-botsoff').onclick = () => { if (confirm('¿Quitar las mesas de ensayo? Se borran también sus puntos.')) cmd('botsoff'); };
+    $('#r-bots').onclick = () => { const n = parseInt(prompt('¿Cuántos jugadores de ensayo añado?', '52'), 10); if (n > 0) cmd('bots', { n }); };
+    $('#r-tables-box').addEventListener('toggle', () => st && renderTables());
+    $('#r-botsoff').onclick = () => { if (confirm('¿Quitar los jugadores de ensayo? Se borran también sus puntos.')) cmd('botsoff'); };
     $('#r-tlist').addEventListener('click', e => {
       const sc = e.target.closest('[data-sc]'), rel = e.target.closest('[data-rel]');
       if (sc) cmd('score', { table: +sc.dataset.sc, delta: +sc.dataset.d });
-      if (rel && confirm(`¿Liberar ${L(+rel.dataset.rel)}? Su móvil tendrá que volver a elegir mesa.`)) cmd('release', { table: +rel.dataset.rel });
+      if (rel && confirm(`¿Sacar a ${L(+rel.dataset.rel)} de la partida? Si vuelve a entrar desde su móvil, recupera sus puntos.`)) cmd('release', { table: +rel.dataset.rel });
     });
     $('#r-qlist').addEventListener('input', onQInput);
     $('#r-qlist').addEventListener('change', onQInput);
@@ -3239,7 +3329,7 @@ const Remote = (() => {
     $('#r-extra').addEventListener('change', onXInput);
     renderExtra();
     $('#r-reset').onclick = () => { if (confirm('¿Reiniciar la partida? Se borran TODOS los puntos.') && confirm('¿Seguro? No se puede deshacer.')) cmd('reset'); };
-    $('#r-releaseall').onclick = () => { if (confirm('¿Liberar todas las mesas? Los portavoces tendrán que volver a elegir.')) cmd('releaseAll'); };
+    $('#r-releaseall').onclick = () => { if (confirm('¿Sacar a todos los jugadores? Tendrán que volver a escribir su nombre (recuperan sus puntos).')) cmd('releaseAll'); };
     $('#r-changepin').onclick = showPin;
     $('#r-changesala').onclick = () => { if (confirm('¿Cambiar el código de sala?')) { store.del('pj_sala'); location.href = BASE_URL + '?mode=remote'; } };
     renderQ();
