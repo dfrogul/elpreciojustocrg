@@ -890,7 +890,7 @@ details.card > div{margin-top:14px}
     </div>
 
     <details class="card" id="r-tables-box">
-      <summary>👥 Jugadores y puntos (<span id="r-tcount">0</span>)</summary>
+      <summary><span>👥 Jugadores y puntos (<b id="r-tcount">0</b>)</span></summary>
       <div style="display:grid;gap:14px">
         <div class="stepper hidden"><button id="r-tminus">−</button><button id="r-tplus">+</button></div>
         <p class="m-sub small">Cada móvil que entra con su nombre es un jugador. Ordenados por puntos.</p>
@@ -906,7 +906,7 @@ details.card > div{margin-top:14px}
     <details class="card" id="r-q-box">
       <summary>📝 Rondas y precios</summary>
       <div style="display:grid;gap:12px">
-        <div class="warn" id="r-demo-warn">Son preguntas y precios <b>inventados</b> de ejemplo. Los precios solo se guardan en <b>este móvil</b>: no van en el código ni en GitHub.</div>
+        <div class="warn" id="r-demo-warn">Las preguntas de la cena vienen ya en el juego. Si cambias algo aquí, el cambio se guarda solo en <b>este móvil</b>.</div>
         <div id="r-qlist" style="display:grid;gap:10px"></div>
         <button class="btn ghost" id="r-qadd">➕ Añadir ronda</button>
         <div id="r-extra" style="display:grid;gap:10px"></div>
@@ -918,7 +918,7 @@ details.card > div{margin-top:14px}
               <button class="btn ghost" id="r-export">📤 Copiar</button>
               <button class="btn ghost" id="r-import">📥 Cargar</button>
             </div>
-            <button class="btn ghost" id="r-demo">↺ Volver a las de ejemplo</button>
+            <button class="btn ghost" id="r-demo">↺ Volver a las preguntas del juego</button>
           </div>
         </details>
       </div>
@@ -952,25 +952,34 @@ const DEFAULT_TABLES = 0;           // individual: cada móvil ocupa un hueco li
 const MAX_TABLES   = 60;
 const TOP_SHOW     = 10;            // con muchos jugadores, la revelación enseña solo a los 10 más cercanos
 
-// Rondas de EJEMPLO (inventadas). Las de verdad se editan en el mando y
-// se guardan solo en el móvil del presentador.
+// Preguntas de la cena (Denis, 17/12: van en el código para no tener que cargarlas en el mando).
+// Lo que se edite en el mando se guarda solo en ese móvil y manda sobre esto.
 const DEMO_QUESTIONS = [
-  { emoji:'☕', text:'¿Cuántos cafés se han tomado en la oficina durante 2026?', unit:'cafés', decimals:0, time:30, mult:1, answer:4320 },
-  { type:'hilo', emoji:'🧀', text:'Un queso de tetilla de 1 kg en la plaza de abastos', unit:'€', decimals:2, shown:9.95, time:15, mult:1, answer:12.40 },
-  { emoji:'🦐', text:'¿Cuánto cuesta 1 kg de percebes en Lugo la semana de Navidad?', unit:'€', decimals:2, time:30, mult:1, answer:119.90 },
-  { type:'order', emoji:'🔢', text:'Ordenad de MÁS BARATO a MÁS CARO', unit:'€', decimals:2, time:30, mult:1, answer:null,
-    items:[ { n:'Un café en la Plaza Mayor', p:1.40 }, { n:'Una entrada de cine', p:8.90 }, { n:'Una caña con tapa', p:2.50 }, { n:'Un menú del día', p:13.50 } ] },
-  { emoji:'🏠', text:'Dúplex en venta en la calle Río Eo, al lado del restaurante: 200 m², 3 habitaciones, 2 baños, 7.ª planta con ascensor, garaje y trastero, a estrenar. ¿Cuánto cuesta?', unit:'€', decimals:0, time:40, mult:2, answer:335700 },   // real: Denis acepta que se vea (18/11)
-  { emoji:'🍫', text:'¿Cuánto cuesta una tableta de turrón de Jijona de 300 g?', unit:'€', decimals:2, time:30, mult:2, answer:12.50 }
+  { emoji:'🖨️', text:'¿Cuánto cuesta este escáner Fujitsu fi-7160?', unit:'€', decimals:0, time:30, mult:1, answer:450,   // real (Denis, 17/12: preguntas de verdad en el código)
+    guion:'¡Atención, atención! Llega a nuestro escaparate la joya de cualquier oficina… ¡El escáner Fujitsu fi-7160!\n\nSe traga OCHENTA hojas de golpe, sin pestañear.\nSensor CCD, luz LED y CUARENTA Y OCHO bits de color… ¡para que hasta tus facturas salgan guapas!\nSe conecta por USB y gasta menos que una tostadora: ¡solo TREINTA Y OCHO vatios!\n\n(más bajito) Y ahora la gran pregunta… (subiendo) ¿Cuánto… cuesta… este escáner?' },
+  { type:'hilo', emoji:'🔵', text:'Un sello redondo de oficina autoentintado', unit:'€', decimals:2, shown:19.95, time:15, mult:1, answer:24.50,   // real (Denis, 17/12) → respuesta: MÁS
+    guion:'¡Ronda «¿MÁS O MENOS?»! Aquí no hay que escribir nada: solo dos botones.\n\nUn objeto que todos hemos visto en la oficina… y que alguno ha usado MÁS de lo que querría…\n¡El SELLO REDONDO de oficina, AUTOENTINTADO! (golpe de sello en la mesa: ¡PUM!)\nSe entinta solo, no mancha, no se cansa nunca… ¡el compañero perfecto!\n\nEn pantalla tenéis un precio. ¿El sello cuesta MÁS… o MENOS?\n¡Solo quince segundos: rapidito!' },
+  { emoji:'🦐', text:'¿Cuánto cuesta 1 kg de percebes en Lugo la semana de Navidad?', unit:'€', decimals:2, time:30, mult:1, answer:137.80,   // real (Denis, 17/12)
+    guion:'¡Nos vamos al mar! Bueno… a la pescadería.\n\nEs el rey de la mesa gallega en Navidad. Se arranca de las rocas de la Costa da Morte jugándose el tipo entre las olas… ¡EL PERCEBE!\n\nY en estas fechas… ya sabéis lo que pasa: ¡se pone por las nubes!\n\n(pausa) Un kilo de percebes, aquí en Lugo, la semana de Navidad… ¿Cuánto… nos… cuesta?\nY ojo, que va con céntimos: ¡afinad!' },
+  { type:'order', emoji:'🔢', text:'Ordena de MÁS BARATO a MÁS CARO', unit:'€', decimals:2, time:30, mult:1, answer:null,   // reales (Denis, 17/12); orden correcto: C, D, A, B
+    items:[ { n:'Una caña en el centro de Lugo', p:3.20 }, { n:'Un chupito de licor café con hielo', p:3.50 }, { n:'Café con leche en la terraza de la Plaza Mayor', p:2.10 }, { n:'2 hamburguesas de 1 € del McDonald’s de antes', p:2.90 } ],
+    guion:'¡Ronda especial! Aquí no hay que adivinar un precio… ¡hay que ORDENAR!\n\nCuatro productos:\nA… una caña en el centro de Lugo.\nB… un chupito de licor café, con su hielo.\nC… un café con leche en la terraza de la Plaza Mayor.\nD… dos hamburguesas de aquellas de UN euro del McDonald’s… ¡las de antes!\n\nEn el móvil, con las flechas: arriba el MÁS BARATO, abajo el MÁS CARO.\nOs aviso: están todos MUY juntitos… ¡a ver quién afina!' },
+  { emoji:'🏠', text:'Dúplex en venta en la calle Río Eo, al lado del restaurante: 200 m², 3 habitaciones, 2 baños, 7.ª planta con ascensor, garaje y trastero, a estrenar. ¿Cuánto cuesta?', unit:'€', decimals:0, time:40, mult:2, answer:335700,   // real: Denis acepta que se vea (18/11)
+    guion:'¡Y ahora nos ponemos serios… porque esta ronda vale el DOBLE de puntos!\n\nNo hace falta irse lejos: está aquí al lado, en la calle Río Eo, a un paso del restaurante.\nUn dúplex A ESTRENAR: doscientos metros cuadrados, tres habitaciones, dos baños…\nEn una séptima planta, con ascensor, ¡y con vistas!\nY por si fuera poco… ¡garaje y trastero incluidos!\n\n(pausa) Imaginaos bajar a la cena de empresa en zapatillas…\n¿Cuánto… cuesta… este dúplex? ¡Cuidado con los ceros!' },
+  { emoji:'🐄', text:'¿Cuánto cuesta un robot de ordeño Lely?', unit:'€', decimals:0, time:35, mult:2, answer:74000,   // real (Denis, 17/12)
+    guion:'¡ÚLTIMA RONDA… y vale el DOBLE de puntos! Aquí se decide quién juega el escaparate.\n\nEl producto estrella para un buen LEASING… ¡Un ROBOT DE ORDEÑO LELY!\nLas vacas entran solas cuando les apetece, el robot las ordeña sin que nadie madrugue… ¡y el ganadero se queda en la cama!\n\n(pausa) ¿Cuánto… cuesta… este robot?\n¡Cuidado con los ceros… y recordad: SIN PASARSE!' }
 ];
 // Escaparate final y desempate de EJEMPLO (inventados; los de verdad, en el mando)
 const DEMO_EXTRA = {
-  final: { text:'¿Cuánto vale la Cesta de Navidad completa?', time:45, answer:230 },
-  tie:   { emoji:'⚡', text:'¿Cuántos escalones tiene la escalera de la oficina?', unit:'escalones', decimals:0, time:20, answer:48 },
-  practice: { emoji:'🍇', text:'Para calentar: ¿cuántas uvas nos comemos en Nochevieja?', unit:'uvas', decimals:0, time:25, answer:12 }
+  final: { text:'¿Cuánto vale la Cesta de Navidad completa?', time:45, answer:245.37,   // real: suma de los 7 productos (Denis, 17/12)
+    guion:'¡Señoras y señores… ha llegado el momento! ¡Se abre el telón del ESCAPARATE FINAL!\n\nPara ir abriendo boca… ¡un pack de turrones y dulces! Y para picar… ¡un pack de loncheados!\nUn queso de oveja VIEJO Lavega, de los que hacen llorar de alegría…\n¡DOS botellas de Carmelo Rodero 2023! Ribera del Duero, nada menos.\nLicores y vermú gallego, ¡que aquí somos de la tierra!\nUn pack de ginebra Nordés, para el gin-tonic de después…\nY la joya de la corona… (pausa) ¡una PALETA GRAN RESERVA!\n\nTodo esto puede ser tuyo… pero ojo: para llevártela NO te puedes pasar… ¡y tienes que clavarlo casi, a menos de un 5 %!\n(al público) ¡Ayudadle! ¿Más? ¿Menos? ¡¿Cuánto vale la cesta?!' },
+  tie:   { emoji:'🚗', text:'¿Cuántos kilómetros hay de Lugo a Viana do Bolo?', unit:'km', decimals:0, time:20, answer:136,   // real (Denis, 17/12)
+    guion:'¡Tenemos EMPATE! Y aquí solo puede quedar uno…\n\nRonda rápida de desempate: solo juegan los empatados. Gana el que más se acerque… ¡SIN PASARSE!\n\nCogemos el coche, salimos de Lugo… y nos vamos hasta Viana do Bolo, tierra del botelo y del entroido.\n\n(pausa) ¿Cuántos… kilómetros… hay de Lugo a Viana do Bolo?\n¡Veinte segundos!' },
+  practice: { emoji:'🍇', text:'Para calentar: ¿cuántas uvas nos comemos en Nochevieja?', unit:'uvas', decimals:0, time:25, answer:12,
+    guion:'Antes de empezar en serio… ¡una ronda de práctica! Esta NO puntúa: es para que veáis cómo funciona.\n\nMóvil en mano: cuando abra las apuestas, escribís el número y le dais a ENVIAR. Lo podéis cambiar hasta que se acabe el tiempo.\n\nY la pregunta es facilita… (sonriendo) ¿Cuántas uvas nos comemos en Nochevieja?\n(después de revelar) ¡Pues así de fácil! Ahora… ¡va en serio!' }
 };
 const BOT_NAMES = ['Ana', 'Luis', 'Marta', 'Pablo', 'Lucía', 'Jorge', 'Sara', 'Iván', 'Elena', 'Diego', 'Noa', 'Hugo', 'Carmen', 'Raúl', 'Paula', 'Óscar', 'Irene', 'Adrián', 'Laura', 'Manu', 'Rocío', 'Brais', 'Uxía', 'Xoán', 'Antía', 'Iago', 'Sabela', 'Roi', 'Alba', 'Martiño', 'Eva', 'Dani', 'Nerea', 'Álex', 'Clara', 'Fran', 'Inés', 'Marcos', 'Celia', 'Tono', 'Lola', 'Quique', 'Pili', 'Rafa', 'Bea', 'Toni', 'Rosa', 'Chema', 'Maite', 'Nacho', 'Sonia', 'Xurxo', 'Lara', 'Félix', 'Olga', 'Moncho', 'Tere', 'Berto', 'Vero', 'Gus'].map(n => n + ' 🤖');
-const FINAL_MARGIN = 0.30;  // escaparate: se la lleva si NO se pasa y se queda a menos de un 30 % por debajo
+const FINAL_MARGIN = 0.05;  // escaparate: se la lleva si NO se pasa y se queda a menos de un 5 % por debajo (Denis, 17/12; antes 30 %)
 
 // Etiqueta de ronda (normal, desempate o escaparate)
 const roundLabel = st => st.stage === 'practice' ? '🧪 Ronda de práctica · no puntúa' : st.stage === 'tiebreak' ? '⚡ Ronda rápida de desempate' : st.stage === 'final' ? '🎁 Escaparate final' : `Ronda ${st.round} de ${st.total}`;
@@ -3324,7 +3333,7 @@ const Remote = (() => {
         saveQ(); renderQ(); renderExtra(); renderNow(); toast(`${Q.length} rondas cargadas${d.final ? ' + escaparate' : ''}${d.desempate ? ' + desempate' : ''}`, 'ok');
       } catch(e){ toast('JSON no válido', 'err'); }
     };
-    $('#r-demo').onclick = () => { if (!confirm('¿Sustituir tus rondas (y el escaparate y desempate) por las de ejemplo?')) return; Q = JSON.parse(JSON.stringify(DEMO_QUESTIONS)); X = JSON.parse(JSON.stringify(DEMO_EXTRA)); saveQ(); renderQ(); renderExtra(); renderNow(); };
+    $('#r-demo').onclick = () => { if (!confirm('¿Volver a las preguntas que vienen en el juego? Se pierden los cambios hechos en este móvil.')) return; Q = JSON.parse(JSON.stringify(DEMO_QUESTIONS)); X = JSON.parse(JSON.stringify(DEMO_EXTRA)); saveQ(); renderQ(); renderExtra(); renderNow(); };
     $('#r-extra').addEventListener('input', onXInput);
     $('#r-extra').addEventListener('change', onXInput);
     renderExtra();
